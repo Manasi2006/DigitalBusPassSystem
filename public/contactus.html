@@ -1,0 +1,1387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bus Pass Portal</title>
+
+    <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate, max-age=0">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<meta http-equiv="refresh" content="35"> <!-- Refresh every 5 seconds -->
+    <!-- Bootstrap CSS -->
+    <link href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="footer.css">
+    <link rel="stylesheet" type="text/css"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/css/all.min.css">
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f0f2f5;
+            margin: 0;
+        }
+
+        /* Top Navbar - Black with Gradient */
+        .navbar-top {
+            background: linear-gradient(90deg, #000000, #333333);
+            padding: 1rem 1.5rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .navbar-top .navbar-brand {
+            color: #fff;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .navbar-top .nav-link {
+            color: #fff;
+            margin-right: 20px;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .navbar-top .nav-link:hover {
+            color: #ff9800;
+        }
+
+        /* Second Navbar - White with Shadow */
+        .navbar-second {
+            background-color: #fff;
+            padding: 1rem 1.5rem;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            position: relative;
+            z-index: 2;
+        }
+
+        .navbar-second .navbar-brand {
+            color: #333;
+            font-weight: 600;
+        }
+
+        /* Links without Underline */
+        .navbar-second .nav-link {
+            color: #333;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            text-transform: uppercase;
+            transition: color 0.3s ease;
+        }
+
+        .navbar-second .nav-link:hover {
+            color: #007bff;
+        }
+
+        /* Dropdown Menu Styling */
+        .navbar-second .dropdown-menu {
+            background-color: #fff;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        .navbar-second .dropdown-item {
+            color: #333;
+        }
+
+        .navbar-second .dropdown-item:hover {
+            background-color: #007bff;
+            color: #fff;
+        }
+
+        /* Login and Sign-up Buttons */
+        .btn-login {
+            background-color: #007bff;
+            color: #fff;
+            border-radius: 30px;
+            padding: 8px 25px;
+            font-weight: bold;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+
+        .btn-login:hover {
+            background-color: #0056b3;
+            transform: scale(1.05);
+        }
+
+        .btn-signup {
+            background-color: #28a745;
+            color: #fff;
+            border-radius: 30px;
+            padding: 8px 20px;
+            font-weight: bold;
+            margin-left: 15px;
+            /* Added space between buttons */
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+
+        .btn-signup:hover {
+            background-color: #218838;
+            transform: scale(1.05);
+        }
+
+        /* Search Button */
+        .btn-search {
+            background-color: #28a745;
+            color: #fff;
+            border-radius: 30px;
+            padding: 8px 20px;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+
+        .btn-search:hover {
+            background-color: #218838;
+            transform: scale(1.05);
+        }
+
+        /* Search Bar */
+        .form-control {
+            border-radius: 30px;
+            padding: 10px 20px;
+        }
+
+        /* Navbar Toggler Icon Color */
+        .navbar-toggler {
+            border: none;
+        }
+
+        .navbar-toggler .fas {
+            color: #333;
+        }
+
+        .modal-content {
+            border-radius: 15px;
+        }
+
+        .btn-primary {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 10px;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+
+        .btn-primary:hover {
+            background-color: #0056b3;
+        }
+
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .close:hover,
+        .close:focus {
+            color: black;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        /* Profile dropdown styles */
+        .profile-dropdown {
+            display: none;
+            /* Hidden by default */
+            position: absolute;
+            right: 20px;
+            top: 60px;
+            background-color: #1e1e1e;
+            /* Dark background */
+            width: 250px;
+            border-radius: 8px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+        }
+
+        .profile-dropdown .dropdown-header {
+            text-align: center;
+            /* Center text */
+            padding: 15px;
+            color: white;
+        }
+
+        .profile-icon {
+            width: 60px;
+            height: 60px;
+            background-color: #6f42c1;
+            /* Icon background color */
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 10px;
+            /* Center the icon */
+            color: white;
+            font-size: 26px;
+        }
+
+        .profile-dropdown .profile-list,
+        .profile-dropdown .dropdown-options {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .profile-dropdown .profile-list li,
+        .profile-dropdown .dropdown-options li {
+            padding: 10px 15px;
+            color: white;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .profile-dropdown .profile-list li:hover,
+        .profile-dropdown .dropdown-options li:hover {
+            background-color: #333;
+        }
+
+        .profile-dropdown .profile-list a,
+        .profile-dropdown .dropdown-options a {
+            text-decoration: none;
+            color: white;
+            display: block;
+        }
+
+        .separator {
+            height: 1px;
+            background-color: #444;
+            margin: 10px 0;
+            /* Margin for spacing */
+        }
+        #google_translate_element select {
+            background-color: #333;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            font-size: 18px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+
+        #google_translate_element select:hover {
+            background-color: #ff9800;
+            transform: scale(1.05);
+        }
+
+        /* Making the dropdown button visually appealing */
+        .dropdown-menu {
+            border-radius: 10px;
+            padding: 10px;
+        }
+
+        /* Enhanced Contact Section Styles */
+        
+        /* Contact Section Animation */
+        .contact-section {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.8s ease forwards;
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            margin-bottom: 30px;
+        }
+
+        .contact-section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Header Animation */
+        .header {
+            position: relative;
+            font-size: 32px;
+            font-weight: 700;
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 15px;
+        }
+
+        .header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #007bff, #00e1ff);
+            animation: lineGrow 0.8s ease forwards 0.5s;
+        }
+
+        @keyframes lineGrow {
+            to { width: 100px; }
+        }
+
+        /* Table Hover Effects */
+        .contact-table {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .contact-table thead {
+            background: linear-gradient(90deg, #007bff, #00c6ff);
+            color: white;
+        }
+
+        .contact-table tbody tr {
+            transition: transform 0.2s ease, background-color 0.2s ease;
+        }
+
+        .contact-table tbody tr:hover {
+            transform: scale(1.01);
+            background-color: #f8f9fa;
+        }
+
+        .contact-table th,
+        .contact-table td {
+            text-align: center;
+            padding: 15px;
+            font-size: 16px;
+        }
+
+        .contact-table tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+        /* Form Elements Animation */
+        .form-group {
+            position: relative;
+            margin-bottom: 30px;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.5s ease forwards;
+        }
+
+        .form-group:nth-child(1) { animation-delay: 0.1s; }
+        .form-group:nth-child(2) { animation-delay: 0.2s; }
+        .form-group:nth-child(3) { animation-delay: 0.3s; }
+        .form-group:nth-child(4) { animation-delay: 0.4s; }
+        .form-group:nth-child(5) { animation-delay: 0.5s; }
+
+        .form-group label {
+            position: absolute;
+            left: 15px;
+            top: -10px;
+            background: white;
+            padding: 0 5px;
+            font-size: 14px;
+            color: #6c757d;
+            transition: all 0.3s ease;
+            z-index: 1;
+        }
+
+        .form-control {
+            border: 2px solid #e9ecef;
+            border-radius: 15px;
+            padding: 12px 20px;
+            font-size: 16px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            background: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            width: 100%;
+        }
+
+        .form-control:focus {
+            border-color: #007bff;
+            box-shadow: 0 5px 15px rgba(0, 123, 255, 0.2);
+            transform: translateY(-3px);
+            background: #ffffff;
+        }
+
+        /* Textarea specific styling */
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .form-group textarea + label {
+            top: -10px;
+            background: white;
+        }
+
+        /* Select specific styling */
+        select.form-control {
+            height: 50px;
+            padding: 12px 20px;
+            background-position: right 15px center;
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%23007bff' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+        }
+
+        select.form-control:focus {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%230056b3' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 4.86 2.451 10.342a1 1 0 0 0 .753 1.659h9.592a1 1 0 0 0 .753-1.659l-4.796-5.48a1 1 0 0 0-1.506 0z'/%3E%3C/svg%3E");
+        }
+
+        select.form-control option {
+            padding: 15px;
+            font-size: 15px;
+            background-color: white;
+        }
+
+        /* Placeholder styling */
+        .form-control::placeholder {
+            color: #b0b0b0;
+            opacity: 1;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+
+        .form-control:focus::placeholder {
+            opacity: 0.5;
+            transform: translateX(10px);
+        }
+
+        /* Input hover effect */
+        .form-control:hover {
+            border-color: #80bdff;
+            box-shadow: 0 3px 12px rgba(0, 123, 255, 0.1);
+        }
+
+        /* Error and Success states */
+        .form-control:invalid:not(:placeholder-shown) {
+            border-color: #dc3545;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%23dc3545' viewBox='0 0 16 16'%3E%3Cpath d='M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0-1A6 6 0 1 0 8 2a6 6 0 0 0 0 12z'/%3E%3Cpath d='M7.002 11a1 1 0 1 1 2 0 1 1 0 0 1-2 0zM7.1 4.995a.905.905 0 1 1 1.8 0l-.35 3.507a.552.552 0 0 1-1.1 0L7.1 4.995z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 15px center;
+            background-size: 20px;
+        }
+
+        .form-control:valid:not(:placeholder-shown) {
+            border-color: #28a745;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%2328a745' viewBox='0 0 16 16'%3E%3Cpath d='M10.97 4.97a.75.75 0 0 1 1.07 1.05l-3.99 4.99a.75.75 0 0 1-1.08.02L4.324 8.384a.75.75 0 1 1 1.06-1.06l2.094 2.093 3.473-4.425a.267.267 0 0 1 .02-.022z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 15px center;
+            background-size: 20px;
+        }
+
+        /* Form separator styling */
+        .form-separator {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, rgba(0, 123, 255, 0.5), transparent);
+            margin: 40px 0;
+            border: none;
+        }
+
+        /* Submit button styling */
+        .btn-primary {
+            background: linear-gradient(45deg, #007bff, #00c6ff);
+            border: none;
+            border-radius: 30px;
+            padding: 14px 40px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 123, 255, 0.3);
+            margin-top: 10px;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 123, 255, 0.4);
+        }
+
+        .btn-primary:active {
+            transform: translateY(2px);
+        }
+
+        .btn-primary::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 300%;
+            height: 300%;
+            background: rgba(255, 255, 255, 0.2);
+            transform: translate(-50%, -50%) rotate(35deg);
+            transition: transform 0.6s ease;
+        }
+
+        .btn-primary:hover::after {
+            transform: translate(-50%, -50%) rotate(35deg) translateY(-100%);
+        }
+
+        /* Ripple effect */
+        .ripple {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            transform: scale(0);
+            animation: ripple 0.6s linear;
+            pointer-events: none;
+        }
+
+        @keyframes ripple {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+
+        /* Form success message */
+        .form-success {
+            display: none;
+            text-align: center;
+            padding: 20px;
+            background: linear-gradient(145deg, #e8f5e9, #c8e6c9);
+            border-radius: 15px;
+            margin-top: 20px;
+            animation: fadeInUp 0.5s ease forwards;
+        }
+
+        .form-success i {
+            font-size: 50px;
+            color: #28a745;
+            margin-bottom: 15px;
+        }
+
+        /* Hide Google Translate elements */
+        .goog-te-banner-frame,
+        .goog-te-gadget-icon,
+        .goog-te-menu-value span,
+        .VIpgJd-ZVi9od-l4eHX-hSRGPd {
+            display: none !important;
+        }
+
+        .goog-te-gadget {
+            color: transparent !important;
+            font-size: 0 !important;
+        }
+
+        .goog-te-gadget .goog-te-combo {
+            color: black !important;
+            position: absolute;
+            top: -9999px;
+            left: -9999px;
+        }
+
+        body {
+            top: 0 !important;
+            position: static !important;
+        }
+
+        /* Modern Language Selector */
+        .language-selector {
+            position: relative;
+            display: inline-block;
+        }
+
+        .language-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: transparent;
+            border: 2px solid #fff;
+            border-radius: 20px;
+            color: #fff;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .language-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .language-options {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            margin-top: 8px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            overflow: hidden;
+            display: none;
+            z-index: 1000;
+            min-width: 150px;
+        }
+
+        .language-option {
+            padding: 12px 16px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #333;
+            transition: background 0.3s;
+        }
+
+        .language-option:hover {
+            background: #f5f5f5;
+        }
+
+        /* Reset translation button */
+        .reset-translation {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: white;
+            border: none;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .reset-translation:hover {
+            transform: scale(1.1);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .reset-translation i {
+            color: #ff4444;
+            font-size: 20px;
+        }
+
+        /* Hide original Google Translate widget */
+        #google_translate_element {
+            position: absolute;
+            top: -9999px;
+            left: -9999px;
+        }
+
+        body {
+            top: 0 !important;
+        }
+
+        /* Additional CSS to completely hide Google Translate bar */
+        .goog-te-banner-frame.skiptranslate {
+            display: none !important;
+        }
+        
+        .goog-te-gadget-simple {
+            display: none !important;
+        }
+        
+        /* Force body to stay at top */
+        body {
+            top: 0 !important;
+            position: static !important;
+        }
+        
+        /* Hide all Google Translate elements */
+        iframe[name="google_conversion_frame"],
+        iframe.goog-te-banner-frame,
+        .goog-te-balloon-frame,
+        div#goog-gt-tt,
+        div.goog-te-balloon-frame,
+        div.skiptranslate,
+        .goog-tooltip,
+        .goog-tooltip:hover {
+            display: none !important;
+        }
+        
+        /* Additional fix for any shifting */
+        .goog-text-highlight {
+            background-color: transparent !important;
+            box-shadow: none !important;
+        }
+        
+        /* Ensure no page jumping */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-top">
+        <a class="navbar-brand" href="#">
+            <img src="images/newlogo2-removebg-preview.png" width="50" height="50" alt="Logo">
+            State Road Transport Corporation
+        </a>
+
+        <div class="collapse navbar-collapse">
+            <ul class="navbar-nav ml-auto">
+                <li class="nav-item dropdown">
+                    <div class="language-selector">
+                        <button class="language-btn" id="languageBtn">
+                            <i class="fas fa-globe"></i>
+                            <span>Language</span>
+                        </button>
+                        <div class="language-options" id="languageOptions">
+                            <div class="language-option" onclick="changeLanguage('en')">
+                                <span>English</span>
+                            </div>
+                            <div class="language-option" onclick="changeLanguage('hi')">
+                                <span>हिंदी</span>
+                            </div>
+                            <div class="language-option" onclick="changeLanguage('mr')">
+                                <span>मराठी</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="google_translate_element" style="display: none;"></div>
+                </li>
+            </ul>
+        </div>
+    <span>
+        <div class="collapse navbar-collapse">
+            <ul class="navbar-nav ml-auto">
+                <li class="nav-item dropdown">
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#" id="profile-icon" onclick="toggleProfileDropdown()">
+                        <i class="fas fa-user-circle"></i> Profile
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+</span>
+    
+    <!-- Profile Dropdown -->
+    <div id="profile-dropdown" class="profile-dropdown">
+        <div class="dropdown-header">
+            <div class="profile-icon"></div>
+            <strong id="login-name"></strong>
+            <br>
+            <small id="login-email"></small>
+        </div>
+        <ul class="profile-list">
+            <li><a href="pass-status.html">Pass Status & Download</a></li>
+            <li><a href="user_active_pass_list.html">Download Bus Pass</a></li>
+            <li><a href="user_expired_pass_list.html">Renew Bus Pass</a></li>
+            <li><a href="profile.html">Profile Settings</li>
+        </ul>
+        <div class="separator"></div> <!-- Separator line -->
+        <ul class="dropdown-options">
+            <li><a href="contactus.html">Help & Support</a></li>
+            <li><a id="sign-out">Sign Out</a></li>
+        </ul>
+    </div>
+
+    <!-- Second Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-second sticky-top">
+        <a class="navbar-brand" href="redirect.html">Digital Bus Pass System</a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav">
+            <span class="navbar-toggler-icon"><i class="fas fa-bars"></i></span>
+        </button>
+
+        <form class="form-inline d-flex ml-auto" id="searchForm">
+            <input class="form-control mr-sm-2" type="search" id="searchInput" placeholder="Search">
+            <button class="btn btn-search" type="submit">Search</button>                
+        </form>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav mx-auto"> <!-- Centered Links -->
+                <li class="nav-item">
+                    <a class="nav-link" href="redirect.html">Home</a>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="passDropdown" role="button" data-toggle="dropdown"
+                        onclick="checkLoginStatus(event)">Pass Type</a>
+                    <div class="dropdown-menu" id="passDropdownMenu">
+                        <a class="dropdown-item" href="pass.html" id="studentPass">Student Pass</a>
+                        <a class="dropdown-item" href="workerpass.html" id="workerPass">Employee Pass</a>
+                        <a class="dropdown-item" href="seniorpass.html" id="seniorPass">Senior Pass</a>
+                    </div>
+                </li>
+
+                <!-- <script>
+                    let isLoggedIn = false; // Simulated login status, update dynamically after user login.
+                
+                    // Function to check login status before opening dropdown
+                    function checkLoginStatus(event) {
+                        event.preventDefault();  // Prevent dropdown from opening if not logged in
+                
+                        if (!isLoggedIn) {
+                            alert("Please log in to access pass types.");
+                        } else {
+                            // If logged in, allow the dropdown to open
+                            const dropdownMenu = document.getElementById("passDropdownMenu");
+                            dropdownMenu.style.display = 'block';  // Show the dropdown menu
+                        }
+                    }
+                
+                    // Function to initialize the dropdown based on login status
+                    function initializeDropdown() {
+                        const dropdownItems = document.querySelectorAll("#passDropdownMenu .dropdown-item");
+                        
+                        // Disable the dropdown items if not logged in
+                        if (!isLoggedIn) {
+                            dropdownItems.forEach(item => {
+                                item.style.pointerEvents = "none";  // Disable clicking
+                                item.style.color = "gray";  // Change text color to gray
+                            });
+                        }
+                    }
+                
+                    // Call this function on page load to set initial state of the dropdown
+                    window.onload = initializeDropdown;
+                </script> -->
+
+                <li class="nav-item">
+                    <a class="nav-link" href="About copy.html">About Us</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="contactus.html">Contact Us</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+    <!-- Contact Section -->
+    <div class="contact-section">
+        <div class="header">Contact Information</div>
+
+        <table class="table table-bordered contact-table">
+            <thead>
+                <tr>
+                    <th>Depo</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Kolhapur Depo</td>
+                    <td><a href="mailto:kolhapur@buspasssystem.com">kolhapur@buspasssystem.com</a></td>
+                    <td>+91 12345 67890</td>
+                </tr>
+                <tr>
+                    <td>Sangli Depot</td>
+                    <td><a href="mailto:sangli@buspasssystem.com">sangli@buspasssystem.com</a></td>
+                    <td>+91 98765 43210</td>
+                </tr>
+                <tr>
+                    <td>Hatkangale Depo</td>
+                    <td><a href="mailto:hatkangale@buspasssystem.com">hatkangale@buspasssystem.com</a></td>
+                    <td>+91 23456 78901</td>
+                </tr>
+                <tr>
+                    <td>Jaysingpur Depo</td>
+                    <td><a href="mailto:jaysingpur@buspasssystem.com">jaysingpur@buspasssystem.com</a></td>
+                    <td>+91 34567 89012</td>
+                </tr>
+            </tbody>
+        </table>
+        <hr class="form-separator">
+        <div class="header">Inquiry Form</div>
+
+        <form id="inquiryForm" method="POST">
+            <div class="form-group">
+                <label for="name">Your Name</label>
+                <input type="text" class="form-control" id="name" name="name" placeholder="Enter your name" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Your Email</label>
+                <input type="email" class="form-control" id="email" name="email" placeholder="Enter your email"
+                    required>
+            </div>
+            <div class="form-group">
+                <label for="route">Select Route</label>
+                <select class="form-control" id="route" name="route" required>
+                    <option value="">Choose a route</option>
+                    <option value="route1">Route 1: Kolhapur to Sangli</option>
+                    <option value="route2">Route 2: Sangli to kolhapur</option>
+                    <option value="route3">Route 3: kolhpaur to SGU</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="concernType">Concern Type</label>
+                <select class="form-control" id="concernType" name="concernType" required>
+                    <option value="">Select Concern</option>
+                    <option value="query">General Query</option>
+                    <option value="feedback">Feedback</option>
+                    <option value="complaint">Complaint</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="message">Details</label>
+                <textarea class="form-control" id="message" name="message" rows="4"
+                    placeholder="Provide additional details" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Submit Inquiry</button>
+        </form>
+    </div>
+
+        <footer class="footer">
+            <div class="container">
+                <div class="row">
+                    <div class="footer-col">
+                        <h4>Company</h4>
+                        <ul>
+                            <li><a href="About copy.html">about us</a></li>
+                            <li><a href="https://msrtc.maharashtra.gov.in/GeneralPages/HomeE.aspx">Bus TimeTable</a></li>
+                            <li><a href="pass.html">Purchase pass</a></li>
+                            <li><a href="contactus.html">Help Centre</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h4>get help</h4>
+                        <ul>
+                            <li><a href="https://msrtc.maharashtra.gov.in/GeneralPages/Faq.aspx">FAQ</a></li>
+                            <li><a href="feed.html">Feedback</a></li>
+                            <li><a href="contactus.html">Contact us</a></li>
+                            <li><a href="Gallery.html">Gallery</a></li>
+    
+                            <li><a href="pass.html">payment options</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-col-1">
+                        <h4>Contact</h4>
+                        <ul>
+                            <a href="https://www.google.com/maps/place/Kolhapur+Bus+Stand+(CBS)/@16.7034517,74.2406583,17z/data=!3m1!4b1!4m6!3m5!1s0x3bc100404d639073:0xc0e2f0fe65fa2b25!8m2!3d16.7034517!4d74.2432332!16s%2Fg%2F1tdq4g61?entry=ttu&g_ep=EgoyMDI1MDMxOS4yIKXMDSoASAFQAw%3D%3D"><p><i class="fas fa-home me-3"></i>Main Station, City Center</p></a>
+                            <a href="mailto:buspass855@gmail.com"><p><i class="fas fa-envelope me-3"></i>buspass855@gmail.com</p></a>
+                            <p><i class="fas fa-phone me-3"></i> +91 9156034155</p>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h4>follow us</h4>
+                        <div class="social-links">
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+        <!-- Login Modal -->
+        <div class="modal fade" id="userLoginModal" tabindex="-1" aria-labelledby="userLoginModalLabel"
+            aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">User Login</h5>
+                        <button type="button" class="close" data-dismiss="modal">&times;</button>
+                    </div>
+                    <div class="modal-body">
+                        <form id="userLoginForm">
+                            <div class="form-group">
+                                <label>Email</label>
+                                <input type="email" class="form-control" id="userEmail" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Password</label>
+                                <input type="password" class="form-control" id="userPassword" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Login</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Admin Login Modal -->
+        <div class="modal fade" id="adminLoginModal" tabindex="-1" aria-labelledby="adminLoginModalLabel"
+            aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">Admin Login</h5>
+                        <button type="button" class="close" data-dismiss="modal">&times;</button>
+                    </div>
+                    <div class="modal-body">
+                        <form id="adminLoginForm">
+                            <div class="form-group">
+                                <label>Email</label>
+                                <input type="email" class="form-control" id="adminEmail" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Password</label>
+                                <input type="password" class="form-control" id="adminPassword" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Login</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Signup Modal -->
+        <div class="modal fade" id="signupModal" tabindex="-1" aria-labelledby="signupModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">Sign Up</h5>
+                        <button type="button" class="close" data-dismiss="modal">&times;</button>
+                    </div>
+                    <div class="modal-body">
+                        <form id="signupForm">
+                            <div class="form-group">
+                                <label>Email</label>
+                                <input type="email" class="form-control" id="signupEmail" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Password</label>
+                                <input type="password" class="form-control" id="signupPassword" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Confirm Password</label>
+                                <input type="password" class="form-control" id="signupConfirmPassword" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Sign Up</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    <!-- Include Bootstrap and jQuery -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.3/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/js/bootstrap.bundle.min.js"></script>
+
+        
+
+    <script>
+        
+        const searchMap = {
+            "student pass": "pass.html",
+            "student": "pass.html",
+            "employee pass": "workerpass.html",
+            "employee": "workerpass.html",
+            "senior pass": "seniorpass.html",
+            "senior": "seniorpass.html",
+            "help": "contactus.html",
+            "about": "About copy.html",
+            "feedback": "feed.html",
+            "home": "redirect.html"
+        };
+        
+        // Handle search form submission
+        document.getElementById('searchForm').addEventListener('submit', function (event) {
+            event.preventDefault(); // Prevent default form submission
+            const searchTerm = document.getElementById('searchInput').value.trim().toLowerCase();
+        
+            // Check if the search term exists in the map
+            if (searchMap[searchTerm]) {
+                window.location.href = searchMap[searchTerm]; // Redirect to the mapped URL
+            } else {
+                alert("No matching page found for your search term. Please try again.");
+            }
+        });
+        </script>
+    <script>
+        document.getElementById('inquiryForm').addEventListener('submit', function (event) {
+            event.preventDefault(); // Prevent the default form submission
+
+            const formData = new FormData(this);
+            const data = Object.fromEntries(formData.entries());
+
+            console.log('Submitting data:', data); // Debug log
+
+            fetch('http://localhost:4000/api/inquiry', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(data)
+            })
+                .then(response => {
+                    if (!response.ok) {
+                        return response.json().then(errData => { throw new Error(errData.message); });
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    alert(data.message); // Alert the user about the result
+                    this.reset(); // Reset the form
+                })
+                .catch(error => {
+                    console.error('There was a problem with the fetch operation:', error);
+                    alert('Error submitting inquiry: ' + error.message);
+                });
+        });
+    </script>    
+    <script>
+        function toggleProfileDropdown() {
+            const dropdown = document.getElementById('profile-dropdown');
+            const icon = document.getElementsByClassName('profile-icon');
+            const name = document.getElementById('login-name');
+            const email = document.getElementById('login-email');
+
+            let nameUser = localStorage.getItem("name");
+            const emailadd = localStorage.getItem("email");
+            nameUser = nameUser ? nameUser : emailadd;
+
+            icon.innerHTML = nameUser.charAt(0).toUpperCase();
+            name.innerHTML = nameUser;
+            email.innerHTML = emailadd;
+            dropdown.style.display = (dropdown.style.display === 'block') ? 'none' : 'block';
+        }
+
+        // Close the dropdown if clicking outside
+        window.onclick = function (event) {
+            if (!event.target.matches('#profile-icon') && !event.target.matches('#profile-dropdown') && !event.target.matches('.profile-dropdown *')) {
+                const dropdown = document.getElementById('profile-dropdown');
+                if (dropdown.style.display === 'block') {
+                    dropdown.style.display = 'none';
+                }
+            }
+        }
+
+        // Check if the user is logged in
+     if (!localStorage.getItem('email')) {
+            window.location.replace("/home.html"); // Redirect to home page if not logged in
+        }
+
+        document.getElementById('sign-out').addEventListener('click', function (event) {
+            localStorage.clear();
+            window.location.replace("/home.html");
+        });
+    
+
+    </script>
+
+<script type="text/javascript">
+    // Function to initialize Google Translate
+    function googleTranslateElementInit() {
+        new google.translate.TranslateElement({
+            pageLanguage: 'en', // Default language
+            includedLanguages: 'en,hi,mr', // Languages available (English, Hindi, Marathi)
+            layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
+            autoDisplay: false
+        }, 'google_translate_element');
+        
+        // Hide Google Translate elements immediately
+        hideGoogleElements();
+    }
+    
+    // Function to hide Google Translate elements
+    function hideGoogleElements() {
+        // Hide the banner
+        const elements = document.getElementsByClassName('skiptranslate');
+        for (let i = 0; i < elements.length; i++) {
+            elements[i].style.display = 'none';
+        }
+        
+        // Reset body position
+        document.body.style.top = '0px';
+        document.body.style.position = 'static';
+        
+        // Hide any iframes
+        const iframes = document.getElementsByTagName('iframe');
+        for (let i = 0; i < iframes.length; i++) {
+            if (iframes[i].name === 'google_conversion_frame' || 
+                iframes[i].className.indexOf('goog-te') !== -1) {
+                iframes[i].style.display = 'none';
+            }
+        }
+    }
+
+    // Function to change language - direct implementation
+    function changeLanguage(lang) {
+        // Save to localStorage
+        localStorage.setItem('selectedLanguage', lang);
+        
+        // Update display
+        updateLanguageDisplay(lang);
+        
+        // Set the cookie for Google Translate
+        const now = new Date();
+        const time = now.getTime();
+        const expireTime = time + 999999999;
+        now.setTime(expireTime);
+        
+        // Set cookies with proper domain and path
+        document.cookie = `googtrans=/en/${lang};expires=${now.toUTCString()};path=/`;
+        document.cookie = `googtrans=/en/${lang};expires=${now.toUTCString()};path=/;domain=.${location.hostname}`;
+        
+        // Show reset button if not English
+        const resetBtn = document.getElementById('resetTranslation');
+        if (resetBtn) {
+            resetBtn.style.display = lang === 'en' ? 'none' : 'flex';
+        }
+        
+        // Reload the page to apply translation
+        location.reload();
+    }
+
+    // Function to update language display
+    function updateLanguageDisplay(langCode) {
+        const button = document.querySelector('.language-btn span');
+        if (button) {
+            const options = {
+                'en': 'English',
+                'hi': 'हिंदी',
+                'mr': 'मराठी'
+            };
+            button.textContent = options[langCode] || 'Language';
+        }
+    }
+
+    // Function to reset translation
+    function resetTranslation() {
+        // Clear localStorage
+        localStorage.removeItem('selectedLanguage');
+        
+        // Clear cookies
+        document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;';
+        document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=' + location.hostname;
+        document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=.' + location.hostname;
+        
+        // Hide reset button
+        const resetBtn = document.getElementById('resetTranslation');
+        if (resetBtn) {
+            resetBtn.style.display = 'none';
+        }
+        
+        // Reload page
+        location.reload();
+    }
+
+    // Initialize on page load
+    document.addEventListener('DOMContentLoaded', function() {
+        // Setup language button
+        const languageBtn = document.getElementById('languageBtn');
+        const languageOptions = document.getElementById('languageOptions');
+        
+        if (languageBtn && languageOptions) {
+            languageBtn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                languageOptions.style.display = languageOptions.style.display === 'block' ? 'none' : 'block';
+            });
+            
+            // Close when clicking outside
+            document.addEventListener('click', function(e) {
+                if (!languageBtn.contains(e.target) && !languageOptions.contains(e.target)) {
+                    languageOptions.style.display = 'none';
+                }
+            });
+        }
+        
+        // Setup reset button
+        const resetBtn = document.getElementById('resetTranslation');
+        if (resetBtn) {
+            resetBtn.addEventListener('click', resetTranslation);
+        }
+        
+        // Check for saved language
+        const savedLanguage = localStorage.getItem('selectedLanguage');
+        if (savedLanguage && savedLanguage !== 'en') {
+            // Update display only (translation already applied via cookie)
+            updateLanguageDisplay(savedLanguage);
+            
+            // Show reset button
+            if (resetBtn) {
+                resetBtn.style.display = 'flex';
+            }
+        }
+        
+        // Hide Google Translate elements
+        hideGoogleElements();
+        
+        // Set up a periodic check to ensure elements stay hidden
+        setInterval(hideGoogleElements, 1000);
+    });
+    
+    // Additional event listener for when the page is fully loaded
+    window.addEventListener('load', function() {
+        hideGoogleElements();
+        
+        // Force hide after a delay to catch any late-appearing elements
+        setTimeout(hideGoogleElements, 1000);
+        setTimeout(hideGoogleElements, 2000);
+        setTimeout(hideGoogleElements, 3000);
+    });
+</script>
+<script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+<script>
+    // Add this to your existing JavaScript section
+    document.addEventListener('DOMContentLoaded', function() {
+        // Add ripple effect to submit button
+        const button = document.querySelector('.btn-primary');
+        button.addEventListener('mousedown', function(e) {
+            const x = e.clientX - e.target.getBoundingClientRect().left;
+            const y = e.clientY - e.target.getBoundingClientRect().top;
+            
+            const ripple = document.createElement('span');
+            ripple.classList.add('ripple');
+            ripple.style.left = `${x}px`;
+            ripple.style.top = `${y}px`;
+            
+            this.appendChild(ripple);
+            
+            setTimeout(() => {
+                ripple.remove();
+            }, 600);
+        });
+
+        // Form field focus effects
+        const formControls = document.querySelectorAll('.form-control');
+        formControls.forEach(control => {
+            // Add focus class to parent form-group
+            control.addEventListener('focus', function() {
+                this.closest('.form-group').classList.add('focused');
+            });
+            
+            control.addEventListener('blur', function() {
+                this.closest('.form-group').classList.remove('focused');
+            });
+            
+            // Validate on input
+            control.addEventListener('input', function() {
+                if (this.checkValidity()) {
+                    this.classList.add('is-valid');
+                    this.classList.remove('is-invalid');
+                } else {
+                    this.classList.add('is-invalid');
+                    this.classList.remove('is-valid');
+                }
+            });
+        });
+
+        // Form submission animation
+        const form = document.getElementById('inquiryForm');
+        form.addEventListener('submit', function(event) {
+            // We'll keep the original submit handler, but add visual feedback
+            const button = this.querySelector('button[type="submit"]');
+            button.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Submitting...';
+            button.disabled = true;
+            
+            // The original form submission logic will handle the actual submission
+            // This is just for visual feedback
+            setTimeout(() => {
+                button.innerHTML = 'Submit Inquiry';
+                button.disabled = false;
+            }, 2000);
+        });
+    });
+</script>
+
+    <!-- Add reset translation button -->
+    <button class="reset-translation" id="resetTranslation" title="Reset Translation">
+        <i class="fas fa-times"></i>
+    </button>
+</body>
+</html>

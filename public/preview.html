@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Application Preview</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background: #f8f9fa;
+      font-family: Arial, sans-serif;
+    }
+
+    .preview-container {
+      max-width: 500px;
+      background: white;
+      padding: 25px;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      margin: 50px auto;
+    }
+
+    h4 {
+      font-weight: bold;
+      margin-bottom: 15px;
+    }
+
+    .preview-item {
+      display: flex;
+      justify-content: flex-start;
+      padding: 6px 0;
+    }
+
+    .preview-item strong {
+      width: 40%;
+      text-align: left;
+      font-weight: 600;
+    }
+
+    .preview-item span {
+      width: 60%;
+      text-align: left;
+    }
+
+    .preview-image {
+      max-width: 150px;
+      height: auto;
+      margin-top: 10px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="preview-container">
+    <h4>Application Form Details:</h4>
+    <div id="previewContent"></div>
+    <button class="btn btn-secondary w-100 mt-3 btn-danger"  onclick="window.close()">Close</button>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const previewData = JSON.parse(localStorage.getItem('previewApplicationData')) || {};
+      let previewHtml = "";
+
+      for (const key in previewData) {
+        if (previewData[key].startsWith("data:image")) {
+          previewHtml += `<div class='preview-item'><strong>${formatKey(key)}:</strong> <img src="${previewData[key]}" class="preview-image"></div>`;
+        } else {
+          previewHtml += `<div class='preview-item'><strong>${formatKey(key)}:</strong> <span>${previewData[key]}</span></div>`;
+        }
+      }
+
+      document.getElementById('previewContent').innerHTML = previewHtml;
+    });
+
+    function formatKey(key) {
+      return key.replace(/([A-Z])/g, ' $1').replace(/^./, str => str.toUpperCase());
+    }
+  </script>
+</body>
+
+<script>
+  function closePreview() {
+    if (window.history.length > 1) {
+      window.history.back(); // Go back to the previous page if possible
+    } else {
+      window.close(); // Close the tab if it's a new window
+    }
+  }
+</script>
+
+</html>
+
+
+

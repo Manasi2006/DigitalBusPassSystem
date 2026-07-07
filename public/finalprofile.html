@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Bus Pass Profile Dropdown</title>
+    <link rel="stylesheet" href="finalprofile.css">
+</head>
+<body>
+
+    <div class="profile-container">
+        <!-- Profile Icon (Visible Initially) -->
+        <div class="profile-icon" id="profile-icon" onclick="toggleDropdown()">M</div>
+
+        <!-- Dropdown Section (Initially Hidden) -->
+        <div id="profile-dropdown" class="dropdown">
+            <!-- Upper Profile Section -->
+            <div class="profile-header">
+                <div class="profile-icon-dropdown">M</div>
+                <div class="profile-info">
+                    <span class="profile-name">Manasi Gavali</span>
+                    <span class="profile-email">gavalimanasi1@gmail.com</span>
+                </div>
+            </div>
+            
+            <!-- Sync Status Section -->
+            <div class="sync-status">
+                <p>Sync is on</p>
+                <a href="#">Manage your Google Account</a>
+            </div>
+
+            <hr>
+
+            <!-- Other Profiles Section -->
+            <div class="other-profiles">
+                <p>Other</p>
+                <ul class="profile-list">
+                    <li><div class="profile-icon-small">V</div><a href="#">View Bus Pass</a></li>
+                    <li><div class="profile-icon-small">R</div><a href="#">Renew Bus Pass</a></li>
+                    <li> <div class="profile-icon-small">N</div><a href="#">Notification</a></li>
+                    <li> <div class="profile-icon-small">P</div><a href="#">Profile Settings</a></li>
+
+                </ul>
+            </div>
+
+            <!-- Sign out and add more options -->
+            <hr>
+            <ul class="dropdown-options">
+                <li><a href="#">Help & Support</a></li>
+                <li><a href="#">Add</a></li>
+                <li><a href="#">Sign Out</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <script src="finalprofile.js"></script>
+</body>
+</html>

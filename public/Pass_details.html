@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pass Details</title>
+    <meta http-equiv="refresh" content="25"> 
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Navbar styling */
+        .navbar {
+            background-color: #333;
+            overflow: hidden;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 20px;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            padding: 14px 20px;
+            font-size: 16px;
+            text-transform: uppercase;
+        }
+
+        .navbar a:hover {
+            background-color: #575757;
+            border-radius: 4px;
+        }
+
+        .navbar .nav-left {
+            display: flex;
+        }
+
+        .navbar .nav-right {
+            display: flex;
+            align-items: center;
+        }
+
+        .navbar .logout-btn {
+            background-color: #f44336;
+            border: none;
+            color: white;
+            padding: 10px 20px;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+
+        .navbar .logout-btn:hover {
+            background-color: #c0392b;
+        }
+
+        /* Main body styling */
+        .container {
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        .container h1 {
+            font-size: 28px;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 30px;
+            margin: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            color: #fff;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-student {
+            background-color: #4CAF50;
+        }
+
+        .btn-employee {
+            background-color: rgb(219, 63, 79);
+        }
+
+        .btn-senior {
+            background-color: #2196F3;
+        }
+
+        .btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn:focus {
+            outline: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="navbar">
+        <div class="nav-left">
+            <a href="Pass_details.html">Pass Details</a>
+            <a href="Passenger_details.html">Passenger Details</a>
+            <a href="feedback_details.html">Feedback Details</a>
+        </div>
+        <div class="nav-right">
+            <button class="logout-btn" id="logout-btn">Log Out</button>
+        </div>
+    </div>
+    <div class="container">
+        <h1>Select pass type</h1>
+        <a href="StudentPass_info.html"><button class="btn btn-student">1. Student Pass</button></a>
+        <a href="EmployeePass_info.html"><button class="btn btn-employee">2. Employee Pass</button></a>
+        <a href="SeniorPass_info.html"><button class="btn btn-senior">3. Senior Pass</button></a>
+    </div>
+
+    <script>
+        // Check if the user is logged in
+        if (!sessionStorage.getItem('isLoggedIn')) {
+            window.location.href = "home.html"; // Redirect to home page if not logged in
+        }
+
+        // Logout functionality
+        const logoutBtn = document.getElementById('logout-btn');
+        logoutBtn.addEventListener('click', function () {
+            sessionStorage.clear(); // Clear session storage
+            window.location.replace("/home.html"); // Redirect to home page
+        });
+
+        // Prevent browser caching
+        window.onload = function () {
+            history.replaceState(null, null, location.href);
+            window.onpopstate = function () {
+                if (!sessionStorage.getItem('isLoggedIn')) {
+                    window.location.href = "home.html"; // Redirect to home page
+                }
+            };
+        };
+    </script>
+</body>
+
+</html>

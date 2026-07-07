@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Senior Citizen Bus Pass Application</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    body {
+      background-color: #f9f9f9;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .bus-pass-form-container {
+      border: 5px solid #28a745;
+      border-radius: 15px;
+      padding: 40px;
+      margin: 50px auto;
+      max-width: 1090px;
+      background-color: #ffffff;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .bus-stop-header {
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 30px;
+    }
+
+    .header-logo {
+      max-width: 80px;
+      height: auto;
+    }
+
+    .bus-stop-name {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #28a745;
+      font-family: 'Arial', sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+      margin: 0;
+    }
+
+    .form-control,
+    .form-select {
+      border-radius: 10px;
+      padding: 15px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      border: 1px solid #ddd;
+      transition: 0.3s;
+    }
+
+    .form-control:focus,
+    .form-select:focus {
+      border-color: #28a745;
+      box-shadow: 0 0 0 2px rgba(40, 167, 69, 0.5);
+    }
+
+    .btn-preview {
+      background: #007bff;
+      color: white;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      font-weight: 600;
+    }
+
+    .btn-submit {
+      background: #04AA6D;
+      color: white;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      font-weight: 600;
+    }
+    .btn-back {
+      background: #f44336;
+      color: white;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      font-weight: 600;
+    }
+
+    .btn-preview:hover {
+      background: #1172da;
+    }
+
+    .btn-submit:hover {
+      background: #178d61;
+    }
+
+    .btn-back:hover {
+      background: #e32618;
+    }
+
+    #previewPhoto {
+      max-height: 150px;
+      margin-top: 10px;
+      display: block;
+      border-radius: 10px;
+      border: 2px solid #ddd;
+    }
+
+    .alert-success {
+      text-align: center;
+    }
+
+    .d-none {
+      display: none !important;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div class="bus-pass-form-container">
+      <div class="bus-stop-header">
+        <img src="images/newlogo2-removebg-preview.png" alt="Bus Logo" class="header-logo">
+        <div class="bus-stop-name">State Road Transport Cooperation</div>
+      </div>
+      <h3 class="text-center text-success">Senior Citizen Bus Pass Application</h3>
+
+      <form id="busPassForm" method="POST" enctype="multipart/form-data">
+        <div class="mb-3 form-group">
+          <label for="seniorCitizenId" class="form-label">Senior Citizen ID</label>
+          <input type="text" class="form-control" id="seniorCitizenId" name="seniorCitizenId"
+            placeholder="Enter your Senior Citizen ID" required pattern="^[A-Za-z0-9]{6,10}$"
+            title="Senior Citizen ID must be alphanumeric and 6-10 characters long.">
+        </div>
+        <div class="mb-3 form-group">
+          <label for="name" class="form-label">Full Name</label>
+          <input type="text" class="form-control" id="name" name="name" placeholder="Enter your full name" required>
+        </div>
+        <div class="mb-3 form-group">
+          <label for="age" class="form-label">Age</label>
+          <input type="number" class="form-control" id="age" name="age" placeholder="Enter your age" required min="60">
+        </div>
+        <div class="mb-3 form-group">
+          <label for="phone" class="form-label">Phone Number</label>
+          <input type="tel" class="form-control" id="phone" name="phone" placeholder="Enter your phone number" required
+            pattern="^\d{10}$" title="Phone number must be a 10-digit number.">
+        </div>
+        <div class="mb-3">
+          <label for="email" class="form-label">Email Address</label>
+          <input type="email" class="form-control" id="email" name="email" placeholder="Enter your email" required>
+        </div>
+        <div class="mb-3 form-group">
+          <label for="address" class="form-label">Address</label>
+          <textarea class="form-control" id="address" name="address" rows="3" placeholder="Enter your address"
+            required></textarea>
+        </div>
+        <div class="mb-3 form-group">
+          <label for="passType" class="form-label">Bus Pass Type</label>
+          <select class="form-select" id="passType" name="passType" required>
+            <option value="">Select Bus Pass Type</option>
+            <option value="daily">Daily Pass</option>
+            <option value="weekly">Weekly Pass</option>
+            <option value="monthly">Monthly Pass</option>
+          </select>
+        </div>
+        <div class="mb-3">
+          <label for="ageProof" class="form-label">Upload Age Proof (e.g., Birth Certificate or Senior Citizen
+            ID)</label>
+          <input type="file" class="form-control" id="ageProof" name="ageProof" accept="image/*,application/pdf"
+            required>
+          <div id="ageProofPreview" class="mt-2"></div>
+        </div>
+        <div class="mb-3">
+          <label for="aadharCard" class="form-label">Upload Aadhaar Card</label>
+          <input type="file" class="form-control" id="aadharCard" name="aadharCard" accept="image/*,application/pdf"
+            required>
+          <div id="aadharCardPreview" class="mt-2"></div>
+        </div>
+
+        <div class="mb-3">
+          <label for="photo" class="form-label">Upload Your Photo</label>
+          <input type="file" class="form-control" id="photo" name="photo" accept="image/*" required>
+          <img id="previewPhoto" src="#" alt="Photo Preview" class="img-thumbnail d-none">
+        </div>
+
+        <div class="mb-3">
+          <label for="realtimePhoto" class="form-label">For Verification, Capture Realtime Photo with Original Aadhaar card holding next to your face</label>
+          <br>
+          <button type="button" class="btn btn-primary w-100" id="openCameraBtn">Open Camera</button>
+          
+          <!-- Video element to display camera stream -->
+          <video id="cameraPreview" class="d-none w-100 mt-3" autoplay></video>
+          
+          <!-- Canvas to capture photo -->
+          <canvas id="photoCanvas" class="d-none"></canvas>
+          
+          <!-- Button to capture photo -->
+          <button type="button" class="btn btn-success w-100 mt-3 d-none" id="capturePhotoBtn">Capture Photo</button>
+          
+          <!-- Image element to display captured photo -->
+          <img id="realtimePhotoPreview" class="d-none w-100 mt-3" alt="Realtime Photo Preview">
+          
+          <!-- Hidden input to store the captured photo -->
+          <input type="hidden" id="realtimePhoto" name="realtimePhoto">
+        </div>
+
+        <div class="form-check mb-3">
+          <input class="form-check-input" type="checkbox" id="confirmCheck" required>
+          <label class="form-check-label" for="confirmCheck">
+            I confirm the above information is correct,I confirm that I am the rightful owner of the original documents submitted and that I have the authority to provide them for the purpose of Bus Pass.
+          </label>
+        </div>
+
+        <button type="button" class="btn btn-preview w-100" id="previewApplication">Preview Application</button>
+        <button type="submit" class="btn btn-submit w-100" style="margin-top: 10px;">Submit Application</button>
+        <a href="/redirect.html" class="btn btn-back w-100" style="margin-top: 10px;">Back Home</a>
+      </form>
+      <div id="successMessage" class="alert alert-success d-none mt-3" role="alert">
+        Your application has been submitted successfully!
+      </div>
+    </div>
+  </div>
+
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+  <script>
+    const photoInput = document.getElementById('photo');
+    const previewPhoto = document.getElementById('previewPhoto');
+    const successMessage = document.getElementById('successMessage');
+    const busPassForm = document.getElementById('busPassForm');
+
+    // Show photo preview
+    photoInput.addEventListener('change', function () {
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        previewPhoto.src = e.target.result;
+        previewPhoto.classList.remove('d-none');
+      };
+      reader.readAsDataURL(this.files[0]);
+    });
+
+    // Variables for camera functionality
+    const openCameraBtn = document.getElementById('openCameraBtn');
+    const cameraPreview = document.getElementById('cameraPreview');
+    const capturePhotoBtn = document.getElementById('capturePhotoBtn');
+    const photoCanvas = document.getElementById('photoCanvas');
+    const realtimePhotoPreview = document.getElementById('realtimePhotoPreview');
+    const realtimePhotoInput = document.getElementById('realtimePhoto');
+    let stream = null;
+
+    // Open camera when "Open Camera" button is clicked
+    openCameraBtn.addEventListener('click', async () => {
+      try {
+        // Access the user's camera
+        stream = await navigator.mediaDevices.getUserMedia({ video: true });
+
+        // Display the camera stream in the video element
+        cameraPreview.srcObject = stream;
+        cameraPreview.classList.remove('d-none');
+        capturePhotoBtn.classList.remove('d-none');
+        openCameraBtn.classList.add('d-none');
+      } catch (error) {
+        console.error('Error accessing camera:', error);
+        alert('Failed to access camera. Please ensure you have granted camera permissions.');
+      }
+    });
+
+    // Capture photo when "Capture Photo" button is clicked
+    capturePhotoBtn.addEventListener('click', () => {
+      // Draw the current frame from the video onto the canvas
+      const context = photoCanvas.getContext('2d');
+      photoCanvas.width = cameraPreview.videoWidth;
+      photoCanvas.height = cameraPreview.videoHeight;
+      context.drawImage(cameraPreview, 0, 0, photoCanvas.width, photoCanvas.height);
+
+      // Convert the canvas image to a data URL and display it
+      const photoDataUrl = photoCanvas.toDataURL('image/png');
+      realtimePhotoPreview.src = photoDataUrl;
+      realtimePhotoPreview.classList.remove('d-none');
+
+      // Store the captured photo in the hidden input field
+      realtimePhotoInput.value = photoDataUrl;
+
+      // Stop the camera stream
+      stream.getTracks().forEach(track => track.stop());
+      cameraPreview.classList.add('d-none');
+      capturePhotoBtn.classList.add('d-none');
+    });
+
+    // Helper function to convert data URL to Blob
+    function dataURLtoBlob(dataUrl) {
+      const arr = dataUrl.split(',');
+      const mime = arr[0].match(/:(.*?);/)[1];
+      const bstr = atob(arr[1]);
+      let n = bstr.length;
+      const u8arr = new Uint8Array(n);
+      while (n--) {
+        u8arr[n] = bstr.charCodeAt(n);
+      }
+      return new Blob([u8arr], { type: mime });
+    }
+
+    // Handle form submission
+    busPassForm.addEventListener('submit', function (event) {
+      event.preventDefault(); // Prevent the form's default submission
+
+      // Validate Senior Citizen ID and Phone Number
+      const seniorCitizenId = document.getElementById('seniorCitizenId').value;
+      const phone = document.getElementById('phone').value;
+      const idPattern = /^[A-Za-z0-9]{6,10}$/;
+      const phonePattern = /^\d{10}$/;
+
+      if (!idPattern.test(seniorCitizenId)) {
+        alert('Invalid Senior Citizen ID. It must be alphanumeric and 6-10 characters long.');
+        return;
+      }
+
+      if (!phonePattern.test(phone)) {
+        alert('Invalid phone number. It must be a 10-digit number.');
+        return;
+      }
+
+      // Proceed with submission
+      const formData = new FormData(busPassForm);
+      formData.append("user_id", localStorage.getItem("userId").toString());
+      
+      // Include the captured real-time photo in the FormData
+      if (realtimePhotoInput.value) {
+        const blob = dataURLtoBlob(realtimePhotoInput.value);
+        formData.append('realtimePhoto', blob, 'realtimePhoto.png');
+      }
+      
+      fetch('http://localhost:4000/api/senior-pass', {
+        method: 'POST',
+        body: formData,
+      })
+        .then((response) => response.json())
+        .then((data) => {
+          const options = {
+            key: data.data.key,
+            amount: data.data.amount,
+            currency: "INR",
+            name: "Bus Pass Portal",
+            description: "Bus Pass",
+            order_id: data.data.order_id,
+            theme: {
+              color: "#3399cc",
+            },
+            handler: async function (response) {
+              console.log(response);
+              var successData = {
+                razorpay_payment_id: response.razorpay_payment_id,
+                razorpay_order_id: response.razorpay_order_id,
+                razorpay_signature: response.razorpay_signature,
+              };
+              const result = await fetch('http://localhost:4000/api/senior-pass/verify-payment', {
+                method: "POST",
+                body: JSON.stringify(successData),
+                headers: {
+                  "Content-Type": "application/json",
+                },
+              }).then((t) => t.json());
+            },
+          };
+
+          var rzp1 = new Razorpay(options);
+          rzp1.open();
+
+          busPassForm.reset();
+          previewPhoto.classList.add('d-none');
+          document.getElementById('ageProofPreview').innerHTML = '';
+          document.getElementById('aadharCardPreview').innerHTML = '';
+          realtimePhotoPreview.classList.add('d-none');
+          realtimePhotoInput.value = ''; // Clear the captured photo
+        })
+        .catch((error) => {
+          console.error('Error:', error);
+          busPassForm.reset();
+          previewPhoto.classList.add('d-none');
+          document.getElementById('ageProofPreview').innerHTML = '';
+          document.getElementById('aadharCardPreview').innerHTML = '';
+          realtimePhotoPreview.classList.add('d-none');
+          realtimePhotoInput.value = ''; // Clear the captured photo
+        });
+    });
+  </script>
+  <script>
+    const displayPreview = (fileInput, previewElementId) => {
+      const file = fileInput.files[0];
+      const previewElement = document.getElementById(previewElementId);
+
+      if (file) {
+        const fileType = file.type;
+        const reader = new FileReader();
+
+        reader.onload = function (e) {
+          if (fileType.startsWith('image/')) {
+            previewElement.innerHTML = `<img src="${e.target.result}" alt="Preview" class="img-thumbnail" style="max-height: 150px; border-radius: 10px; border: 2px solid #ddd;">`;
+          } else if (fileType === 'application/pdf') {
+            previewElement.innerHTML = `<a href="${e.target.result}" target="_blank" class="btn btn-link">View Uploaded PDF</a>`;
+          } else {
+            previewElement.innerHTML = `<p>Unsupported file type. Please upload an image or PDF.</p>`;
+          }
+        };
+
+        reader.readAsDataURL(file);
+      } else {
+        previewElement.innerHTML = '';
+      }
+    };
+
+    // Event listeners for file inputs
+    document.getElementById('ageProof').addEventListener('change', function () {
+      displayPreview(this, 'ageProofPreview');
+    });
+
+    document.getElementById('aadharCard').addEventListener('change', function () {
+      displayPreview(this, 'aadharCardPreview');
+    });
+  </script>
+
+  <!-- For preview application -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const form = document.getElementById("busPassForm");
+      const previewBtn = document.getElementById("previewApplication");
+  
+      previewBtn.addEventListener("click", () => {
+        const formData = new FormData(form);
+        const previewData = {};
+        let fileReadCount = 0;
+        const totalFiles = Array.from(formData.entries()).filter(([key, value]) => value instanceof File && value.size > 0).length;
+  
+        // Add the realtime photo to preview data
+        if (document.getElementById('realtimePhoto').value) {
+          previewData['realtimePhoto'] = document.getElementById('realtimePhoto').value;
+        }
+        
+        formData.forEach((value, key) => {
+          if (value instanceof File && value.size > 0) {
+            const reader = new FileReader();
+            reader.onload = function (e) {
+              previewData[key] = e.target.result;
+              fileReadCount++;
+  
+              // Open preview only after all files are processed
+              if (fileReadCount === totalFiles) {
+                localStorage.setItem("previewApplicationData", JSON.stringify(previewData));
+                window.open("preview.html", "_blank");
+              }
+            };
+            reader.readAsDataURL(value);
+          } else if (key !== 'realtimePhoto') { // Skip realtimePhoto as we already handled it above
+            previewData[key] = value;
+          }
+        });
+  
+        // If no files are present, open preview immediately
+        if (totalFiles === 0) {
+          localStorage.setItem("previewApplicationData", JSON.stringify(previewData));
+          window.open("preview.html", "_blank");
+        }
+      });
+    });
+  </script>
+  <script>
+     // Check if the user is logged in
+     if (!localStorage.getItem('email')) {
+            window.location.replace("/home.html"); // Redirect to home page if not logged in
+        }
+
+        document.getElementById('sign-out').addEventListener('click', function (event) {
+            localStorage.clear();
+            window.location.replace("/home.html");
+        });
+  </script>
+
+</body>
+
+</html>

@@ -1,0 +1,195 @@
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: #2b2b2b; /* Dark background for the page */
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: flex-end;
+    align-items: flex-start;
+}
+
+/* Position the profile container at the top-right corner */
+.profile-container {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+}
+
+/* Profile icon (visible initially) */
+.profile-icon {
+    width: 50px;
+    height: 50px;
+    background-color: #6f42c1; /* Purple background for the profile icon */
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-size: 22px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Hidden dropdown content (visible after clicking the icon) */
+.dropdown {
+    display: none;
+    position: absolute;
+    top: 60px;
+    right: 0;
+    background-color: #1e1e1e; /* Dark background for the dropdown */
+    width: 300px;
+    border-radius: 8px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    z-index: 100;
+    transition: all 0.3s ease;
+}
+
+/* Profile header inside dropdown */
+.profile-header {
+    display: flex;
+    align-items: center;
+    background-color: #1c7430; /* Green background */
+    padding: 15px;
+    color: white;
+    border-radius: 8px 8px 0 0;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.profile-icon-dropdown {
+    width: 50px;
+    height: 50px;
+    background-color: #6f42c1; /* Purple background */
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-size: 22px;
+    font-weight: bold;
+    margin-right: 15px;
+}
+
+.profile-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.profile-name {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.profile-email {
+    font-size: 14px;
+    color: #ddd; /* Lighter color for email */
+}
+
+/* Sync Status Section */
+.sync-status {
+    padding: 10px 15px;
+    background-color: #1e1e1e;
+    color: white;
+}
+
+.sync-status p {
+    margin: 0;
+    font-size: 14px;
+}
+
+.sync-status a {
+    color: #6f42c1;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.sync-status a:hover {
+    text-decoration: underline;
+}
+
+/* Other profiles section */
+.other-profiles {
+    padding: 10px 15px;
+    background-color: #1e1e1e;
+    color: white;
+}
+
+.other-profiles p {
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.profile-list {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+}
+
+.profile-list li {
+    display: flex;
+    align-items: center;
+    padding: 5px 0;
+    font-size: 14px;
+}
+
+.profile-list a {
+    display: flex;
+    align-items: center;
+    text-decoration: none; /* Remove underline */
+    color: white; /* Default link color */
+    width: 100%; /* Ensure clickable area covers the full width */
+    padding-left: 10px; /* Add spacing between icon and link */
+    transition: color 0.3s ease; /* Smooth transition for hover effect */
+}
+
+.profile-list a:hover {
+    color: #17a2b8; /* Light blue color on hover */
+}
+
+.profile-icon-small {
+    width: 30px;
+    height: 30px;
+    background-color: #6f42c1; /* Small purple icons */
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-size: 14px;
+    margin-right: 10px;
+}
+
+/* Dropdown options */
+hr {
+    margin: 0;
+    border: none;
+    border-top: 1px solid #444;
+}
+
+.dropdown-options {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+    background-color: #1e1e1e;
+}
+
+.dropdown-options li {
+    padding: 10px 20px;
+    transition: background-color 0.3s ease;
+}
+
+.dropdown-options li:hover {
+    background-color: #333;
+}
+
+.dropdown-options li a {
+    text-decoration: none;
+    color: #fff; /* White text for dropdown items */
+    display: block;
+    font-size: 16px;
+}
+
+.dropdown-options li a:hover {
+    color: #17a2b8; /* Light blue hover effect */
+}

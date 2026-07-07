@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bus Pass Status Check</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background-color: whitesmoke;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .status-check-container {
+      border: 5px solid #007bff;
+      border-radius: 15px;
+      padding: 40px;
+      margin: 50px auto;
+      max-width: 1090px;
+      background-color: #ffffff;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .header-logo {
+      max-width: 80px;
+      height: auto;
+    }
+
+    .bus-stop-name {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #007bff;
+    }
+
+    .status-badge {
+      font-size: 1rem;
+      padding: 0.5rem 1rem;
+      border-radius: 10px;
+      font-weight: 600;
+    }
+
+    .status-pending {
+      background-color: #ffc107;
+      color: #212529;
+    }
+
+    .status-approved {
+      background-color: #28a745;
+      color: white;
+    }
+
+    .status-rejected {
+      background-color: #dc3545;
+      color: white;
+    }
+
+    .pass-detail-row {
+      padding: 10px 0;
+      border-bottom: 1px solid #dee2e6;
+    }
+
+    .pass-label {
+      font-weight: 600;
+      color: #495057;
+    }
+
+    .pass-value {
+      color: #212529;
+    }
+
+    .btn-back {
+      background: #f44336;
+      color: white;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      font-weight: 600;
+    }
+
+    .btn-back:hover {
+      background: #e32618;
+    }
+
+    .btn-download {
+      background: #04AA6D;
+      color: white;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      font-weight: 600;
+    }
+
+    .btn-download:hover {
+      background: #178d61;
+    }
+
+    .no-passes {
+      text-align: center;
+      padding: 30px;
+      font-size: 1.2rem;
+      color: #6c757d;
+    }
+    
+    /* Styles for the pass viewer/download modal */
+    .pass-container {
+      max-width: 650px;
+      margin: 20px auto;
+      padding: 20px;
+      background-color: lightblue;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+    
+    .pass-photo {
+      max-width: 150px;
+      max-height: 180px;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+    
+    .qr-code {
+      max-width: 200px;
+      max-height: 200px;
+      margin-top: 10px;
+    }
+    
+    #passModal .modal-dialog {
+      max-width: 700px;
+    }
+    
+    #bus-pass-print {
+      display: none; /* Hidden by default, shown in modal */
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="status-check-container">
+      <!-- Header Section -->
+      <div class="d-flex align-items-center mb-4">
+        <img src="images/newlogo2-removebg-preview.png" alt="Bus Logo" class="header-logo">
+        <div class="bus-stop-name ms-3">State Road Transport Corporation</div>
+      </div>
+      <h3 class="text-center text-primary mb-4">Bus Pass Status Check</h3>
+
+      <!-- Status Check Section -->
+      <div id="passesContainer">
+        <!-- Passes will be loaded here dynamically -->
+        <div class="text-center">
+          <div class="spinner-border text-primary" role="status">
+            <span class="visually-hidden">Loading...</span>
+          </div>
+          <p>Loading your passes...</p>
+        </div>
+      </div>
+
+      <!-- Navigation Buttons -->
+      <div class="mt-4">
+        <a href="/redirect.html" class="btn btn-back w-100">Back Home</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pass Detail Template (Hidden) -->
+  <template id="passTemplate">
+    <div class="card mb-4">
+      <div class="card-header d-flex justify-content-between align-items-center">
+        <h5 class="mb-0">Pass Application #<span class="pass-id"></span></h5>
+        <span class="status-badge"></span>
+      </div>
+      <div class="card-body">
+        <div class="row pass-detail-row">
+          <div class="col-md-4 pass-label">Full Name</div>
+          <div class="col-md-8 pass-value pass-name"></div>
+        </div>
+        <div class="row pass-detail-row">
+          <div class="col-md-4 pass-label">From - To</div>
+          <div class="col-md-8 pass-value pass-route"></div>
+        </div>
+        <div class="row pass-detail-row">
+          <div class="col-md-4 pass-label">Pass Type</div>
+          <div class="col-md-8 pass-value pass-type"></div>
+        </div>
+        <div class="row pass-detail-row">
+          <div class="col-md-4 pass-label">Application Date</div>
+          <div class="col-md-8 pass-value pass-date"></div>
+        </div>
+        <div class="row pass-detail-row rejection-reason-row d-none">
+          <div class="col-md-4 pass-label">Rejection Reason</div>
+          <div class="col-md-8 pass-value rejection-reason text-danger"></div>
+        </div>
+        <div class="row pass-detail-row expiry-row d-none">
+          <div class="col-md-4 pass-label">Expiry Date</div>
+          <div class="col-md-8 pass-value expiry-date"></div>
+        </div>
+        <div class="mt-3 download-btn-container d-none">
+          <button class="btn btn-download w-100">Download Pass</button>
+        </div>
+      </div>
+    </div>
+  </template>
+
+  <!-- Pass Download Modal -->
+  <div class="modal fade" id="passModal" tabindex="-1" aria-labelledby="passModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="passModalLabel">Your Bus Pass</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div id="bus-pass-print"></div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+          <button type="button" class="btn btn-primary" id="downloadPassBtn">Download Pass</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- QR Code Library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <!-- HTML2Canvas for downloading -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      // Get user ID from localStorage
+      const userId = localStorage.getItem("userId");
+      
+      if (!userId) {
+        window.location.href = "/login.html"; // Redirect to login if not logged in
+        return;
+      }
+      
+      // Fetch user's pass applications
+      fetchUserPasses(userId);
+      
+      // Initialize download button event listener
+      const downloadPassBtn = document.getElementById('downloadPassBtn');
+      if (downloadPassBtn) {
+        downloadPassBtn.addEventListener('click', function() {
+          downloadImage("bus-pass-print", `Pass_${currentPassId}`);
+        });
+      }
+    });
+    
+    // Track the current pass being viewed
+    let currentPassId = null;
+    
+    async function fetchUserPasses(userId) {
+      try {
+        const response = await fetch(`http://localhost:4000/api/student-pass/user-passes/${userId}`);
+        
+        if (!response.ok) {
+          throw new Error('Failed to fetch passes');
+        }
+        
+        const passes = await response.json();
+        displayPasses(passes);
+      } catch (error) {
+        console.error('Error fetching passes:', error);
+        document.getElementById('passesContainer').innerHTML = `
+          <div class="alert alert-danger" role="alert">
+            Error loading passes. Please try again later.
+          </div>
+        `;
+      }
+    }
+    
+    function displayPasses(passes) {
+      const passesContainer = document.getElementById('passesContainer');
+      
+      // Clear loading indicator
+      passesContainer.innerHTML = '';
+      
+      if (!passes || passes.length === 0) {
+        passesContainer.innerHTML = `
+          <div class="no-passes">
+            <p>You haven't applied for any bus passes yet.</p>
+            <a href="/student-bus-pass.html" class="btn btn-primary mt-2">Apply for Bus Pass</a>
+          </div>
+        `;
+        return;
+      }
+      
+      // Get the pass template
+      const passTemplate = document.getElementById('passTemplate');
+      
+      // Sort passes by date (newest first)
+      passes.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+      
+      // Create a pass card for each pass
+      passes.forEach(pass => {
+        const passElement = document.importNode(passTemplate.content, true);
+        
+        // Set pass details
+        passElement.querySelector('.pass-id').textContent = pass.id;
+        passElement.querySelector('.pass-name').textContent = pass.name;
+        passElement.querySelector('.pass-route').textContent = `${pass.fromAddress} - ${pass.toAddress}`;
+        
+        // Format pass type (capitalize first letter)
+        const passType = pass.passType.charAt(0).toUpperCase() + pass.passType.slice(1);
+        passElement.querySelector('.pass-type').textContent = `${passType} Pass`;
+        
+        // Format date
+        
+        const createdDate = new Date(pass.created_at);
+        passElement.querySelector('.pass-date').textContent = createdDate.toLocaleDateString();
+        
+        // Set status badge
+        const statusBadge = passElement.querySelector('.status-badge');
+        
+        if (pass.status === 0) {
+          statusBadge.textContent = 'Pending';
+          statusBadge.classList.add('status-pending');
+        } else if (pass.status === 1) {
+          statusBadge.textContent = 'Approved';
+          statusBadge.classList.add('status-approved');
+          
+          // Show expiry date for approved passes
+          const expiryRow = passElement.querySelector('.expiry-row');
+          expiryRow.classList.remove('d-none');
+          
+          const expiryDate = new Date(pass.date_of_expiry);
+          passElement.querySelector('.expiry-date').textContent = expiryDate.toLocaleDateString();
+          
+          // Show download button for approved passes
+          const downloadBtn = passElement.querySelector('.download-btn-container');
+          downloadBtn.classList.remove('d-none');
+          
+          // Add event listener for download button
+          downloadBtn.querySelector('.btn-download').addEventListener('click', function() {
+            // Instead of redirecting, show the modal with pass details
+            viewPass(pass, "student");
+          });
+        } else if (pass.status === 2) {
+          statusBadge.textContent = 'Rejected';
+          statusBadge.classList.add('status-rejected');
+          
+          // Show rejection reason if available
+          if (pass.rejection_reason) {
+            const rejectionRow = passElement.querySelector('.rejection-reason-row');
+            rejectionRow.classList.remove('d-none');
+            passElement.querySelector('.rejection-reason').textContent = pass.rejection_reason;
+          }
+        }
+        
+        // Append the pass element to the container
+        passesContainer.appendChild(passElement);
+      });
+    }
+    
+    // Function to generate QR code data (from the second file)
+    function generatePassData(item, type) {
+      // Create a data object with all important pass info
+      let passData = {};
+      
+      // Basic info for all pass types
+      passData.id = item.id;
+      passData.type = type;
+      passData.name = type !== "worker" ? item.name : item.full_name;
+      passData.phone = type !== "worker" ? item.phone : item.phone_number;
+      passData.passType = type !== "worker" ? item.passType : item.pass_type;
+      passData.expiryDate = item.date_of_expiry;
+      
+      // Type-specific info
+      if (type === "worker") {
+        passData.address = item.office_address;
+        if (item.from_address) passData.from = item.from_address;
+        if (item.to_address) passData.to = item.to_address;
+      } else if (type === "student") {
+        passData.address = item.homeAddress;
+        if (item.fromAddress) passData.from = item.fromAddress;
+        if (item.toAddress) passData.to = item.toAddress;
+      } else {
+        passData.address = item.address;
+      }
+      
+      // Return plain text version for QR code - more compatible with scanners
+      return JSON.stringify(passData);
+    }
+
+    // Function to view and download pass (from the second file)
+    function viewPass(item, type) {
+      // Store current pass id for download function
+      currentPassId = item.id;
+      
+      const passContainer = document.getElementById("bus-pass-print");
+      if (!passContainer) return;
+      
+      // Make the container visible
+      passContainer.style.display = "block";
+      
+      // Create the pass HTML
+      passContainer.innerHTML = `
+      <div class="pass-container">
+          <div class="col-sm-12">
+              <img src="./images/pass-header.jpg" alt="pass-header" />
+          </div>
+          <div class="row">
+              <div class="col-sm-8" style="text-align: left; padding-top: 20px; font-size: 16px;">
+                  <b>Name: </b><label>${type !== "worker" ? item.name : item.full_name}</label><br />
+                  <b>Address: </b><label>${type === "worker" ? item.office_address : type === "student" ? item.homeAddress : item.address}</label><br />
+                  ${type !== "senior_citizen" ? `<b>Route: </b><label>From: ${type === "worker" ? item.from_address : item.fromAddress} To: ${type === "worker" ? item.to_address : item.toAddress} </label><br />` : ""}
+                  <b>Pass Type: </b><label>${type}</label><br />
+                  <b>Pass No: </b><label>${item.id}</label><br />
+                  <b>Pass Date: </b><label>${new Date(item.created_at).toLocaleDateString()}
+                      - ${new Date(item.date_of_expiry).toLocaleDateString()}</label>
+              </div>
+              <div class="col-sm-4" style="text-align: right; padding:20px; display: flex; flex-direction: column; align-items: center;">
+                  <img class="pass-photo" src="${item.photo || './images/placeholder.jpg'}" alt="pass-holder" />
+                  <div id="qrcode-container" class="qr-code"></div>
+              </div>
+          </div>
+      </div>`;
+      
+      // Generate QR code data
+      const qrData = generatePassData(item, type);
+      
+      // Create QR code after the container is in the DOM
+      setTimeout(() => {
+        const qrContainer = document.getElementById('qrcode-container');
+        if (!qrContainer) return;
+        
+        qrContainer.innerHTML = ''; // Clear container
+        
+        // Generate a larger, more scannable QR code
+        new QRCode(qrContainer, {
+          text: qrData,
+          width: 180,
+          height: 180,
+          colorDark: "#000000",
+          colorLight: "#ffffff",
+          correctLevel: QRCode.CorrectLevel.L // Use L for better scanning compatibility
+        });
+      }, 100);
+      
+      // Show the modal
+      const passModal = new bootstrap.Modal(document.getElementById('passModal'));
+      passModal.show();
+    }
+
+    // Function to download the pass as an image
+    function downloadImage(divId, title) {
+      const element = document.getElementById(divId);
+      if (!element) return;
+      
+      html2canvas(element.querySelector('.pass-container')).then(canvas => {
+        const a = document.createElement('a');
+        document.body.appendChild(a);
+        a.download = title + ".png";
+        a.href = canvas.toDataURL('image/png');
+        a.click();
+        document.body.removeChild(a);
+      });
+    }
+  </script>
+</body>
+</html>

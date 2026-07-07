@@ -1,0 +1,552 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Active Pass List</title>
+    <link href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            ;
+        }
+
+        /* Navbar styling */
+        .navbar {
+            background-color: #333;
+            overflow: hidden;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 20px;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            padding: 14px 20px;
+            font-size: 16px;
+            text-transform: uppercase;
+        }
+
+        .navbar a:hover {
+            background-color: #575757;
+            border-radius: 4px;
+        }
+
+        .navbar .nav-left {
+            display: flex;
+        }
+
+        .navbar .nav-right {
+            display: flex;
+            align-items: center;
+        }
+
+        .navbar .logout-btn {
+            background-color: #f44336;
+            border: none;
+            color: white;
+            padding: 10px 20px;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+
+        .navbar .logout-btn:hover {
+            background-color: #c0392b;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .header {
+            text-align: center;
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+
+        th,
+        td {
+            text-align: left;
+            padding: 12px;
+            border: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #4CAF50;
+            color: white;
+            font-size: 16px;
+        }
+
+        td {
+            font-size: 14px;
+            color: #555;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+        tr:hover {
+            background-color: #e9f5e9;
+        }
+
+        /* Ensure feedback message is displayed across multiple lines */
+        td.message {
+            white-space: pre-wrap;
+            /* Allow line breaks and wrap text */
+            word-wrap: break-word;
+            /* Prevent long words from breaking out of the cell */
+            max-width: 300px;
+            /* Optional: Set a maximum width for the feedback column */
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="header">Active Pass List</div>
+        <div id="bus-pass-print"></div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Application Date</th>
+                    <th>Pass Expiry Date</th>
+                    <th>Name</th>
+                    <th>Phone</th>
+                    <th>Pass Type</th>
+                    <th>Passenger Type</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="data-grid">
+                
+            </tbody>
+        </table>
+    </div>
+    <div id="bus-pass-print"></div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"
+        integrity="sha512-BNaRQnYJYiPSqHHDb58B0yaPfCu+Wgds8Gp/gU33kqBtgNS4tSPHuGibyoeqMV/TJlSKda6FXzoEyYGjTe+vXA=="
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script>
+        function viewPass(printData) {
+            const { item, type } = printData;
+            document.getElementById("bus-pass-print").innerHTML = `<div style="max-width: 650px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: lightblue;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);">
+        <div class="col-sm-12">
+            <img src="./images/pass-header.jpg" alt="pass-header" />
+        </div>
+        <div class="row">
+            <div class="col-sm-8" style="text-align: left; padding-top: 20px; font-size: 16px;">
+                <b>Name: </b><label>${type !== "worker" ? item.name : item.full_name}</label><br />
+                <b>Address: </b><label>${type === "worker" ? item.office_address : type === "student" ? item.homeAddress : item.address}</label><br />
+                ${type !== "senior_citizen" ? `<b>Route: </b><label>From: ${type === "worker" ? item.from_address : item.fromAddress} To: ${type === "worker" ? item.to_address : item.toAddress} </label><br />` : ""}
+                <b>Pass Type: </b><label>${type}</label><br />
+                <b>Pass No: </b><label>${item.id}</label><br />
+                <b>Pass Date: </b><label>${type !== "worker" ? new Date(item.submissionDate).toLocaleDateString() : new Date(item.created_at).toLocaleDateString()}
+                    - ${new Date(item.date_of_expiry).toLocaleDateString()}</label>
+            </div>
+            <div class="col-sm-4" style="text-align: right; padding:20px;">
+                <img style=" max-width: 200px;
+            max-height: 300px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);" src=${item.photo} alt="pass-header" />
+            </div>
+        </div>
+    </div>`
+            downloadImage("bus-pass-print", "Pass");
+        }
+
+        function downloadImage(divId, title) {
+            html2canvas(document.getElementById(divId)).then(canvas => {
+                a = document.createElement('a');
+                document.body.appendChild(a);
+                a.download = title + ".png";
+                a.href = canvas.toDataURL();
+                a.click();
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+
+            const dataGrid = document.getElementById('data-grid');
+            const userId = localStorage.getItem("userId");
+            // Fetch feedback data
+            fetch(`http://localhost:4000/api/user/active/${userId}`)
+                .then(response => response.json())
+                .then(data => {
+                    Object.keys(data).forEach(type => {
+                        data[type].forEach(item => {
+                            const row = document.createElement('tr');
+                            const printData = { item: item, type: type }
+                            row.innerHTML = `
+                            <td>${type !== "worker" ? new Date(item.submissionDate).toLocaleDateString() : new Date(item.created_at).toLocaleDateString()}</td>
+                            <td>${new Date(item.date_of_expiry).toLocaleDateString()}</td>
+                            <td>${type !== "worker" ? item.name : item.full_name}</td>
+                            <td>${type !== "worker" ? item.phone : item.phone_number}</td>
+                            <td>${type !== "worker" ? item.passType : item.pass_type}</td>
+                            <td>${type}</td>
+                            <td>
+                                <button onclick="viewPass(${JSON.stringify(printData).replace(/\"/g, "'")})">View / Download Pass</button>
+                            </td>
+                        `;
+                            dataGrid.appendChild(row);
+                        });
+                    });
+                })
+                .catch(err => console.error('Error fetching data:', err));
+        });
+
+    </script>
+</body>
+
+</html> -->
+
+
+<!-- testing new code for QR code-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Active Pass List</title>
+    <link href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+
+        /* Navbar styling */
+        .navbar {
+            background-color: #333;
+            overflow: hidden;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 20px;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            padding: 14px 20px;
+            font-size: 16px;
+            text-transform: uppercase;
+        }
+
+        .navbar a:hover {
+            background-color: #575757;
+            border-radius: 4px;
+        }
+
+        .navbar .nav-left {
+            display: flex;
+        }
+
+        .navbar .nav-right {
+            display: flex;
+            align-items: center;
+        }
+
+        .navbar .logout-btn {
+            background-color: #f44336;
+            border: none;
+            color: white;
+            padding: 10px 20px;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+
+        .navbar .logout-btn:hover {
+            background-color: #c0392b;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .header {
+            text-align: center;
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+
+        th,
+        td {
+            text-align: left;
+            padding: 12px;
+            border: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #4CAF50;
+            color: white;
+            font-size: 16px;
+        }
+
+        td {
+            font-size: 14px;
+            color: #555;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+        tr:hover {
+            background-color: #e9f5e9;
+        }
+
+        /* Ensure feedback message is displayed across multiple lines */
+        td.message {
+            white-space: pre-wrap;
+            /* Allow line breaks and wrap text */
+            word-wrap: break-word;
+            /* Prevent long words from breaking out of the cell */
+            max-width: 300px;
+            /* Optional: Set a maximum width for the feedback column */
+        }
+        
+        .pass-container {
+            max-width: 650px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: lightblue;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .pass-photo {
+            max-width: 150px;
+            max-height: 180px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .qr-code {
+            max-width: 200px;
+            max-height: 200px;
+            margin-top: 10px;
+        }
+        
+        .btn-view {
+            background-color: #4CAF50;
+            color: white;
+            padding: 8px 12px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        
+        .btn-view:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="header">Active Pass List</div>
+        <div id="bus-pass-print"></div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Application Date</th>
+                    <th>Pass Expiry Date</th>
+                    <th>Name</th>
+                    <th>Phone</th>
+                    <th>Pass Type</th>
+                    <th>Passenger Type</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="data-grid">
+                <!-- Data will be populated dynamically -->
+            </tbody>
+        </table>
+    </div>
+    <div id="bus-pass-print"></div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"
+        integrity="sha512-BNaRQnYJYiPSqHHDb58B0yaPfCu+Wgds8Gp/gU33kqBtgNS4tSPHuGibyoeqMV/TJlSKda6FXzoEyYGjTe+vXA=="
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <!-- QR Code Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script>
+        function generatePassData(item, type) {
+            // Create a data object with all important pass info
+            let passData = {};
+            
+            // Basic info for all pass types
+            passData.id = item.id;
+            passData.type = type;
+            passData.name = type !== "worker" ? item.name : item.full_name;
+            passData.phone = type !== "worker" ? item.phone : item.phone_number;
+            passData.passType = type !== "worker" ? item.passType : item.pass_type;
+            passData.expiryDate = item.date_of_expiry;
+            
+            // Type-specific info
+            if (type === "worker") {
+                passData.address = item.office_address;
+                if (item.from_address) passData.from = item.from_address;
+                if (item.to_address) passData.to = item.to_address;
+            } else if (type === "student") {
+                passData.address = item.homeAddress;
+                if (item.fromAddress) passData.from = item.fromAddress;
+                if (item.toAddress) passData.to = item.toAddress;
+            } else {
+                passData.address = item.address;
+            }
+            
+            // Return plain text version for QR code - more compatible with scanners
+            return JSON.stringify(passData);
+        }
+
+        function viewPass(item, type) {
+            const passContainer = document.getElementById("bus-pass-print");
+            
+            // Create the pass HTML
+            passContainer.innerHTML = `
+            <div class="pass-container">
+                <div class="col-sm-12">
+                    <img src="./images/pass-header.jpg" alt="pass-header" />
+                </div>
+                <div class="row">
+                    <div class="col-sm-8" style="text-align: left; padding-top: 20px; font-size: 16px;">
+                        <b>Name: </b><label>${type !== "worker" ? item.name : item.full_name}</label><br />
+                        <b>Address: </b><label>${type === "worker" ? item.office_address : type === "student" ? item.homeAddress : item.address}</label><br />
+                        ${type !== "senior_citizen" ? `<b>Route: </b><label>From: ${type === "worker" ? item.from_address : item.fromAddress} To: ${type === "worker" ? item.to_address : item.toAddress} </label><br />` : ""}
+                        <b>Pass Type: </b><label>${type}</label><br />
+                        <b>Pass No: </b><label>${item.id}</label><br />
+                        <b>Pass Date: </b><label>${type !== "worker" ? new Date(item.submissionDate).toLocaleDateString() : new Date(item.created_at).toLocaleDateString()}
+                            - ${new Date(item.date_of_expiry).toLocaleDateString()}</label>
+                    </div>
+                    <div class="col-sm-4" style="text-align: right; padding:20px; display: flex; flex-direction: column; align-items: center;">
+                        <img class="pass-photo" src=${item.photo} alt="pass-holder" />
+                        <div id="qrcode-container" class="qr-code"></div>
+                    </div>
+                </div>
+            </div>`;
+            
+            // Generate QR code data
+            const qrData = generatePassData(item, type);
+            console.log("QR Data:", qrData); // Debug: check data being encoded
+            
+            // Create QR code after the container is in the DOM
+            setTimeout(() => {
+                const qrContainer = document.getElementById('qrcode-container');
+                qrContainer.innerHTML = ''; // Clear container
+                
+                // Generate a larger, more scannable QR code
+                new QRCode(qrContainer, {
+                    text: qrData,
+                    width: 180,
+                    height: 180,
+                    colorDark: "#000000",
+                    colorLight: "#ffffff",
+                    correctLevel: QRCode.CorrectLevel.L // Use L for better scanning compatibility
+                });
+                
+                // Wait to ensure QR code is rendered before downloading
+                setTimeout(() => {
+                    downloadImage("bus-pass-print", `Pass_${item.id}`);
+                }, 500);
+            }, 100);
+        }
+
+        function downloadImage(divId, title) {
+            html2canvas(document.getElementById(divId)).then(canvas => {
+                const a = document.createElement('a');
+                document.body.appendChild(a);
+                a.download = title + ".png";
+                a.href = canvas.toDataURL('image/png');
+                a.click();
+                document.body.removeChild(a);
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const dataGrid = document.getElementById('data-grid');
+            const userId = localStorage.getItem("userId");
+            
+            // Fetch feedback data
+            fetch(`http://localhost:4000/api/user/active/${userId}`)
+                .then(response => response.json())
+                .then(data => {
+                    Object.keys(data).forEach(type => {
+                        data[type].forEach(item => {
+                            const row = document.createElement('tr');
+                            
+                            row.innerHTML = `
+                            <td>${type !== "worker" ? new Date(item.submissionDate).toLocaleDateString() : new Date(item.created_at).toLocaleDateString()}</td>
+                            <td>${new Date(item.date_of_expiry).toLocaleDateString()}</td>
+                            <td>${type !== "worker" ? item.name : item.full_name}</td>
+                            <td>${type !== "worker" ? item.phone : item.phone_number}</td>
+                            <td>${type !== "worker" ? item.passType : item.pass_type}</td>
+                            <td>${type}</td>
+                            <td>
+                                <button id="view-btn-${item.id}" class="btn-view">View / Download Pass</button>
+                            </td>
+                            `;
+                            
+                            dataGrid.appendChild(row);
+                            
+                            // Add event listener to the button after it's added to the DOM
+                            setTimeout(() => {
+                                const btn = document.getElementById(`view-btn-${item.id}`);
+                                if (btn) {
+                                    btn.addEventListener('click', function() {
+                                        viewPass(item, type);
+                                    });
+                                }
+                            }, 10);
+                        });
+                    });
+                })
+                .catch(err => console.error('Error fetching data:', err));
+        });
+    </script>
+</body>
+</html>
+
+

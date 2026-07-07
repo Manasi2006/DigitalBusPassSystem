@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Employee Bus Pass Application</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lobster&display=swap">
+  <style>
+    body {
+      background-color: whitesmoke;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .bus-pass-form-container {
+      border: 5px solid #007bff;
+      border-radius: 15px;
+      padding: 40px;
+      margin: 50px auto;
+      max-width: 1090px;
+      background-color: #ffffff;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .bus-stop-header {
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 30px;
+    }
+
+    .header-logo {
+      max-width: 80px;
+      height: auto;
+    }
+
+    .bus-stop-name {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #2752e0;
+      font-family: 'Arial', sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+      margin: 0;
+    } 
+
+    label {
+      font-weight: 600;
+      color: #555;
+    }
+
+    .form-control,
+    .form-select {
+      border-radius: 10px;
+      padding: 15px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      border: 1px solid #ddd;
+      transition: 0.3s;
+    }
+
+    .form-control:focus,
+    .form-select:focus {
+      border-color: #007bff;
+      box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.5);
+    }
+
+    .btn-preview {
+      background: #007bff;
+      color: white;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      font-weight: 600;
+    }
+
+    .btn-submit {
+      background: #04AA6D;
+      color: white;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      font-weight: 600;
+    }
+    .btn-back {
+      background: #f44336;
+      color: white;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      font-weight: 600;
+    }
+
+    .btn-preview:hover {
+      background: #1172da;
+    }
+
+    .btn-submit:hover {
+      background: #178d61;
+    }
+
+    .btn-back:hover {
+      background: #e32618;
+    }
+
+    #previewPhoto,
+    #previewDocument,
+    #realtimePhotoPreview {
+      max-height: 150px;
+      margin-top: 10px;
+      display: block;
+      border-radius: 10px;
+      border: 2px solid #ddd;
+    }
+
+    .alert-success,
+    .alert-danger {
+      text-align: center;
+    }
+
+    .d-none {
+      display: none !important;
+    }
+
+    .loader {
+      border: 5px solid #f3f3f3;
+      border-top: 5px solid #007bff;
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      animation: spin 1s linear infinite;
+      margin: 20px auto;
+    }
+
+    @keyframes spin {
+      0% {
+        transform: rotate(0deg);
+      }
+
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="bus-pass-form-container">
+
+      <div class="bus-stop-header">
+        <img src="images/newlogo2-removebg-preview.png" alt="Bus Logo" class="header-logo">
+        <div class="bus-stop-name">State Road Transport Cooperation</div>
+      </div>
+      <h3 class="text-center text-primary">Employee Bus Pass Application</h3>
+      <form id="busPassForm" enctype="multipart/form-data" novalidate>
+        <div class="row">
+          <div class="col-md-6 mb-3 form-group">
+            <label for="name" class="form-label">Full Name</label>
+            <input type="text" class="form-control" id="name" name="full_name" placeholder="Enter your full name"
+              required>
+            <div class="invalid-feedback">Please enter your full name.</div>
+          </div>
+
+          <div class="col-md-6 mb-3 form-group">
+            <label for="phone" class="form-label">Phone Number</label>
+            <input type="tel" class="form-control" id="phone" name="phone_number" placeholder="Enter your phone number"
+              required pattern="[0-9]{10}">
+            <div class="invalid-feedback">Please enter a valid 10-digit phone number.</div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-6 mb-3 form-group">
+            <label for="dob" class="form-label">Date of Birth</label>
+            <input type="date" class="form-control" id="dob" name="dob" required>
+            <div class="invalid-feedback">Please select your date of birth.</div>
+          </div>
+
+          <div class="col-md-6 mb-3 form-group">
+            <label for="gender" class="form-label">Gender</label>
+            <select class="form-select" id="gender" name="gender" required>
+              <option value="">Select gender</option>
+              <option value="male">Male</option>
+              <option value="female">Female</option>
+              <option value="other">Other</option>
+            </select>
+            <div class="invalid-feedback">Please select your gender.</div>
+          </div>
+        </div>
+        <!-- Department and Designation Fields -->
+        <div class="row">
+          <div class="col-md-6 mb-3 form-group">
+            <label for="department" class="form-label">Department</label>
+            <input type="text" class="form-control" id="department" name="department"
+              placeholder="Enter your department" required>
+          </div>
+
+          <div class="col-md-6 mb-3 form-group">
+            <label for="designation" class="form-label">Designation</label>
+            <input type="text" class="form-control" id="designation" name="designation"
+              placeholder="Enter your designation" required>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label for="email" class="form-label">Email Address</label>
+          <input type="email" class="form-control" id="email" name="email" placeholder="Enter your email" required>
+        </div>
+
+        <!-- Employee Type Field -->
+        <div class="mb-3 form-group">
+          <label for="employeeType" class="form-label">Employee Type</label>
+          <select class="form-select" id="employeeType" name="employee_type" required>
+            <option value="">Select employee type</option>
+            <option value="full-time">Full-time</option>
+            <option value="part-time">Part-time</option>
+          </select>
+        </div>
+
+        <!-- Office Address Field -->
+        <div class="mb-3 form-group">
+          <label for="officeAddress" class="form-label">Office Address</label>
+          <input type="text" class="form-control" id="officeAddress" name="office_address"
+            placeholder="Enter your office address" required>
+        </div>
+
+        <!-- From-To Address Fields -->
+        <div class="row">
+          <div class="col-md-6 mb-3 form-group">
+            <label for="fromAddress" class="form-label">From</label>
+            <select class="form-select" id="fromAddress" name="from_address" required>
+              <option value="">Select starting point</option>
+              <option value="Kolhapur">Kolhapur</option>
+              <option value="Sangli">Sangli</option>
+              <option value="Hathkalngle">Hathkalngle</option>
+              <option value="Jaysingpur">Jaysingpur</option>
+            </select>
+          </div>
+
+          <div class="col-md-6 mb-3 form-group">
+            <label for="toAddress" class="form-label">To</label>
+            <select class="form-select" id="toAddress" name="to_address" required>
+              <option value="">Select destination</option>
+              <option value="Miraj">Miraj</option>
+              <option value="Kolhapur">Kolhapur</option>
+              <option value="Sangli">Sangli</option>
+              <option value="Hathkalngle">Hathkalngle</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Bus Pass Type -->
+        <div class="mb-3 form-group">
+          <label for="passType" class="form-label">Bus Pass Type</label>
+          <select class="form-select" id="passType" name="pass_type" required>
+            <option value="">Choose pass type...</option>
+            <option value="daily">Daily Pass</option>
+            <option value="weekly">Weekly Pass</option>
+            <option value="monthly">Monthly Pass</option>
+          </select>
+        </div>
+
+        <div class="mb-3 form-group">
+          <label for="photo" class="form-label">Upload Photo</label>
+          <input type="file" class="form-control" id="photo" name="photo" accept="image/*" required>
+          <img id="previewPhoto" src="#" alt="Photo Preview" class="img-thumbnail d-none">
+          <div class="invalid-feedback">Please upload your photo.</div>
+        </div>
+
+        <div class="mb-3">
+          <label for="employeeProof" class="form-label">Upload Employee ID Proof</label>
+          <input type="file" class="form-control" id="employeeProof" name="employeeProof" accept="image/*, application/pdf" required>
+          <div id="previewDocument" src="#" alt="Photo Preview" class="img-thumbnail d-none"></div>
+          <div class="invalid-feedback">Please upload your employee ID proof.</div>
+        </div>
+
+        <!-- Realtime Photo Capture Section -->
+        <div class="mb-3">
+          <label for="realtimePhoto" class="form-label">For Verification, Capture Realtime Photo with Original Employee ID card holding next to your face</label>
+          <br>
+          <button type="button" class="btn btn-primary w-100" id="openCameraBtn">Open Camera</button>
+          
+          <!-- Video element to display camera stream -->
+          <video id="cameraPreview" class="d-none w-100 mt-3" autoplay></video>
+          
+          <!-- Canvas to capture photo -->
+          <canvas id="photoCanvas" class="d-none"></canvas>
+          
+          <!-- Button to capture photo -->
+          <button type="button" class="btn btn-success w-100 mt-3 d-none" id="capturePhotoBtn">Capture Photo</button>
+          
+          <!-- Image element to display captured photo -->
+          <img id="realtimePhotoPreview" class="d-none w-100 mt-3" alt="Realtime Photo Preview">
+          
+          <!-- Hidden input to store the captured photo -->
+          <input type="hidden" id="realtimePhoto" name="realtimePhoto">
+        </div>
+       
+        <div class="form-check mb-3">
+          <input class="form-check-input" type="checkbox" id="confirmCheckbox" required>
+          <label class="form-check-label" for="confirmCheckbox">I confirm the above information is correct,,I confirm that I am the rightful owner of the original documents submitted and that I have the authority to provide them for the purpose of Bus Pass.</label>
+          <div class="invalid-feedback">You must confirm that the information is correct.</div>
+        </div>
+       
+        <button type="button" class="btn btn-preview w-100" id="previewApplication">Preview Application</button>
+        <button type="submit" class="btn btn-submit w-100" style="margin-top: 10px;" >Submit Application</button>
+        <a href="/redirect.html" class="btn btn-back w-100" style="margin-top: 10px;">Back Home</a>
+      </form>
+
+      <div id="responseMessage" class="alert alert-success mt-4 d-none" role="alert"></div>
+    </div>
+  </div>
+  <!-- Full form fields here -->
+  <div class="loader d-none" id="formLoader"></div>
+  <div id="responseMessage" class="alert mt-4 d-none" role="alert"></div>
+
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+  <script>
+    const loader = document.getElementById("formLoader");
+    const responseMessage = document.getElementById("responseMessage");
+
+    // Handle photo preview
+    document.getElementById("photo").addEventListener("change", function (event) {
+      const preview = document.getElementById("previewPhoto");
+      const file = event.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          preview.src = e.target.result;
+          preview.classList.remove("d-none");
+        };
+        reader.readAsDataURL(file);
+      }
+    });
+
+    // Handle employee proof preview
+    document.getElementById("employeeProof").addEventListener("change", function (event) {
+      const previewContainer = document.getElementById("previewDocument");
+      const file = event.target.files[0];
+
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          // Clear previous preview
+          previewContainer.innerHTML = "";
+
+          // If file is an image, create an <img> element
+          if (file.type.startsWith("image/")) {
+            const img = document.createElement("img");
+            img.src = e.target.result;
+            img.classList.add("img-thumbnail");
+            img.style.maxWidth = "100px"; // Adjust size as needed
+            previewContainer.appendChild(img);
+          }
+          // If file is a PDF, create an <iframe> element
+          else if (file.type === "application/pdf") {
+            const iframe = document.createElement("iframe");
+            iframe.src = e.target.result;
+            iframe.width = "100%";
+            iframe.height = "300px";
+            previewContainer.appendChild(iframe);
+          } 
+          // Handle unsupported file types (optional)
+          else {
+            previewContainer.innerHTML = '<p class="text-danger">Invalid file type. Please upload an image or PDF.</p>';
+          }
+
+          previewContainer.classList.remove("d-none"); // Show preview
+        };
+        reader.readAsDataURL(file);
+      }
+    });
+
+    // Variables for camera functionality
+    const openCameraBtn = document.getElementById('openCameraBtn');
+    const cameraPreview = document.getElementById('cameraPreview');
+    const capturePhotoBtn = document.getElementById('capturePhotoBtn');
+    const photoCanvas = document.getElementById('photoCanvas');
+    const realtimePhotoPreview = document.getElementById('realtimePhotoPreview');
+    const realtimePhotoInput = document.getElementById('realtimePhoto');
+    let stream = null;
+
+    // Open camera when "Open Camera" button is clicked
+    openCameraBtn.addEventListener('click', async () => {
+      try {
+        // Access the user's camera
+        stream = await navigator.mediaDevices.getUserMedia({ video: true });
+
+        // Display the camera stream in the video element
+        cameraPreview.srcObject = stream;
+        cameraPreview.classList.remove('d-none');
+        capturePhotoBtn.classList.remove('d-none');
+        openCameraBtn.classList.add('d-none');
+      } catch (error) {
+        console.error('Error accessing camera:', error);
+        alert('Failed to access camera. Please ensure you have granted camera permissions.');
+      }
+    });
+
+    // Capture photo when "Capture Photo" button is clicked
+    capturePhotoBtn.addEventListener('click', () => {
+      // Draw the current frame from the video onto the canvas
+      const context = photoCanvas.getContext('2d');
+      photoCanvas.width = cameraPreview.videoWidth;
+      photoCanvas.height = cameraPreview.videoHeight;
+      context.drawImage(cameraPreview, 0, 0, photoCanvas.width, photoCanvas.height);
+
+      // Convert the canvas image to a data URL and display it
+      const photoDataUrl = photoCanvas.toDataURL('image/png');
+      realtimePhotoPreview.src = photoDataUrl;
+      realtimePhotoPreview.classList.remove('d-none');
+
+      // Store the captured photo in the hidden input field
+      realtimePhotoInput.value = photoDataUrl;
+
+      // Stop the camera stream
+      stream.getTracks().forEach(track => track.stop());
+      cameraPreview.classList.add('d-none');
+      capturePhotoBtn.classList.add('d-none');
+    });
+
+    // Helper function to convert data URL to Blob
+    function dataURLtoBlob(dataUrl) {
+      const arr = dataUrl.split(',');
+      const mime = arr[0].match(/:(.*?);/)[1];
+      const bstr = atob(arr[1]);
+      let n = bstr.length;
+      const u8arr = new Uint8Array(n);
+      while (n--) {
+        u8arr[n] = bstr.charCodeAt(n);
+      }
+      return new Blob([u8arr], { type: mime });
+    }
+
+    // Form submission
+    document.getElementById("busPassForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const loader = document.getElementById("formLoader");
+      const confirmCheckbox = document.getElementById("confirmCheckbox");
+
+      // Check if the checkbox is checked
+      if (!confirmCheckbox.checked) {
+        confirmCheckbox.classList.add("is-invalid");
+        return; // Stop form submission
+      } else {
+        confirmCheckbox.classList.remove("is-invalid");
+      }
+      loader.classList.remove("d-none");
+      
+      const formData = new FormData(this);
+      formData.append("user_id", localStorage.getItem("userId").toString());
+
+      // Include the captured real-time photo in the FormData
+      if (realtimePhotoInput.value) {
+        const blob = dataURLtoBlob(realtimePhotoInput.value);
+        formData.append('realtimePhoto', blob, 'realtimePhoto.png');
+      }
+
+      fetch("http://localhost:4000/api/worker-pass", {
+        method: "POST",
+        body: formData,
+      })
+        .then((response) => response.json())
+        .then((data) => {
+          const options = {
+            key: data.data.key,
+            amount: data.data.amount,
+            currency: "INR",
+            name: "Bus Pass Portal",
+            description: "Bus Pass",
+            order_id: data.data.order_id,
+            theme: {
+              color: "#3399cc",
+            },
+            handler: async function (response) {
+              console.log(response);
+              var successData = {
+                razorpay_payment_id: response.razorpay_payment_id,
+                razorpay_order_id: response.razorpay_order_id,
+                razorpay_signature: response.razorpay_signature,
+              };
+              const result = await fetch('http://localhost:4000/api/worker-pass/verify-payment', {
+                method: "POST",
+                body: JSON.stringify(successData),
+                headers: {
+                  "Content-Type": "application/json",
+                },
+              }).then((t) => t.json());
+            },
+          };
+
+          var rzp1 = new Razorpay(options);
+          rzp1.open();
+
+          this.reset();
+          document.getElementById("previewPhoto").classList.add("d-none");
+          document.getElementById("previewDocument").classList.add("d-none");
+          document.getElementById("realtimePhotoPreview").classList.add("d-none");
+          realtimePhotoInput.value = ''; // Clear the captured photo
+        })
+        .catch((error) => {
+          console.error('Error:', error);
+          this.reset();
+          document.getElementById("previewPhoto").classList.add("d-none");
+          document.getElementById("previewDocument").classList.add("d-none");
+          document.getElementById("realtimePhotoPreview").classList.add("d-none");
+          realtimePhotoInput.value = ''; // Clear the captured photo
+        });
+    });
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.min.js"></script>
+
+  <!-- for application preview -->
+  <script>
+   document.getElementById("previewApplication").addEventListener("click", function () {
+    const formData = new FormData(document.getElementById("busPassForm"));
+    let previewData = {};
+    let fileReadCount = 0; // Track how many files are processed
+    let totalFiles = 0; // Track the total number of files
+  
+    formData.forEach((value, key) => {
+      if (key === "photo" || key === "employeeProof") {
+        const file = document.getElementById(key).files[0];
+        if (file) {
+          totalFiles++; // Count total files to be processed
+          const reader = new FileReader();
+          reader.onload = function (e) {
+            previewData[key] = e.target.result;
+            fileReadCount++; // Increment processed file count
+  
+            // Open preview only when all files are processed
+            if (fileReadCount === totalFiles) {
+              // Add the realtime photo if available
+              if (document.getElementById("realtimePhoto").value) {
+                previewData["realtimePhoto"] = document.getElementById("realtimePhoto").value;
+              }
+              
+              localStorage.setItem("previewApplicationData", JSON.stringify(previewData));
+              window.open("preview.html", "_blank");
+            }
+          };
+          reader.readAsDataURL(file);
+        }
+      } else {
+        previewData[key] = value;
+      }
+    });
+  
+    // If there are no files to process, add the realtime photo if available and open preview immediately
+    if (totalFiles === 0) {
+      if (document.getElementById("realtimePhoto").value) {
+        previewData["realtimePhoto"] = document.getElementById("realtimePhoto").value;
+      }
+      
+      localStorage.setItem("previewApplicationData", JSON.stringify(previewData));
+      window.open("preview.html", "_blank");
+    }
+  });
+</script>
+
+<script>
+  // Check if the user is logged in
+  if (!localStorage.getItem('email')) {
+           window.location.replace("/home.html"); // Redirect to home page if not logged in
+       }
+
+       document.getElementById('sign-out').addEventListener('click', function (event) {
+           localStorage.clear();
+           window.location.replace("/home.html");
+       });
+</script>
+</body>
+</html>

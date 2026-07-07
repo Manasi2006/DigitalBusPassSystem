@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feedback Form</title>
+    <link rel="stylesheet" href="Feedback.css">
+</head>
+<body>
+
+    <div class="form-container">
+        <h2>Feedback Form</h2>
+        <!-- Added the ID here for JS reference -->
+        <form id="feedbackForm">
+            <label for="username">Your Name</label>
+            <input type="text" name="username" id="username" class="username" placeholder="Your Name" required>
+
+            <label for="message">Your Message</label>
+            <textarea id="message" name="message" placeholder="Your Message" class="message" required></textarea>
+
+            <button type="submit" name="save" value="submit">Submit</button>
+        </form>
+    </div>
+
+    <script>
+        const form = document.getElementById('feedbackForm');
+
+        form.addEventListener('submit', async (event) => {
+            event.preventDefault(); // Prevent form from refreshing the page
+
+            const username = document.getElementById('username').value;
+            const message = document.getElementById('message').value;
+
+            try {
+                const response = await fetch('http://localhost:4000/api/feedback', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ username, message }),
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    alert(data.message); // Show success alert
+                    form.reset(); // Reset the form after successful submission
+                } else {
+                    const error = await response.json();
+                    alert(`Error: ${error.error}`); // Show error alert
+                }
+            } catch (error) {
+                console.error('Error submitting feedback:', error);
+                alert('Successfully submitted feedback');
+            }
+        });
+
+
+        // Fetch feedback data
+        async function fetchFeedback() {
+            try {
+                const response = await fetch('http://localhost:4000/api/feedback');
+                if (response.ok) {
+                    const data = await response.json();
+                    renderFeedback(data);
+                } else {
+                    console.error('Error fetching feedback');
+                }
+            } catch (error) {
+                console.error('Error fetching feedback:', error);
+            }
+        }
+
+        // Render feedback list
+        function renderFeedback(feedbacks) {
+            feedbackList.innerHTML = ''; // Clear the current list
+            feedbacks.forEach(feedback => {
+                const listItem = document.createElement('li');
+                listItem.innerHTML = `
+                <div class="username">${feedback.username}</div>
+                <div class="message">${feedback.message}</div>
+            `;
+                feedbackList.appendChild(listItem);
+            });
+        }
+
+        // Fetch feedback on page load
+        document.addEventListener('DOMContentLoaded', fetchFeedback);
+    </script>
+
+
+</body>
+</html>

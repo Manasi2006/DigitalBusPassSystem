@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Navbar styling */
+        .navbar {
+            background-color: #333;
+            overflow: hidden;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 20px;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            padding: 14px 20px;
+            font-size: 16px;
+            text-transform: uppercase;
+        }
+
+        .navbar a:hover {
+            background-color: #575757;
+            border-radius: 4px;
+        }
+
+        .navbar .nav-left {
+            display: flex;
+        }
+
+        .navbar .nav-right {
+            display: flex;
+            align-items: center;
+        }
+
+        .navbar .logout-btn {
+            background-color: #f44336;
+            border: none;
+            color: white;
+            padding: 10px 20px;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+
+        .navbar .logout-btn:hover {
+            background-color: #c0392b;
+        }
+
+        /* Hide Google Translate elements */
+        .goog-te-banner-frame,
+        .goog-te-gadget-icon,
+        .goog-te-menu-value span,
+        .VIpgJd-ZVi9od-l4eHX-hSRGPd {
+            display: none !important;
+        }
+
+        .goog-te-gadget {
+            color: transparent !important;
+            font-size: 0 !important;
+        }
+
+        .goog-te-gadget .goog-te-combo {
+            color: black !important;
+            position: absolute;
+            top: -9999px;
+            left: -9999px;
+        }
+
+        body {
+            top: 0 !important;
+            position: static !important;
+        }
+
+        /* Modern Language Selector */
+        .language-selector {
+            position: relative;
+            display: inline-block;
+            margin-right: 20px;
+        }
+
+        .language-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: transparent;
+            border: 2px solid #fff;
+            border-radius: 20px;
+            color: #fff;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .language-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .language-options {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            margin-top: 8px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            overflow: hidden;
+            display: none;
+            z-index: 1000;
+            min-width: 150px;
+        }
+
+        .language-option {
+            padding: 12px 16px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #333;
+            transition: background 0.3s;
+        }
+
+        .language-option:hover {
+            background: #f5f5f5;
+        }
+
+        /* Reset translation button */
+        .reset-translation {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: white;
+            border: none;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .reset-translation:hover {
+            transform: scale(1.1);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .reset-translation i {
+            color: #ff4444;
+            font-size: 20px;
+        }
+
+        /* Additional CSS to completely hide Google Translate bar */
+        .goog-te-banner-frame.skiptranslate {
+            display: none !important;
+        }
+        
+        .goog-te-gadget-simple {
+            display: none !important;
+        }
+        
+        /* Force body to stay at top */
+        body {
+            top: 0 !important;
+            position: static !important;
+        }
+        
+        /* Hide all Google Translate elements */
+        iframe[name="google_conversion_frame"],
+        iframe.goog-te-banner-frame,
+        .goog-te-balloon-frame,
+        div#goog-gt-tt,
+        div.goog-te-balloon-frame,
+        div.skiptranslate,
+        .goog-tooltip,
+        .goog-tooltip:hover {
+            display: none !important;
+        }
+        
+        /* Additional fix for any shifting */
+        .goog-text-highlight {
+            background-color: transparent !important;
+            box-shadow: none !important;
+        }
+        
+        /* Ensure no page jumping */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* 3 buttons */
+         /* Main body styling */
+         .container {
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        .container h1 {
+            font-size: 28px;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 30px;
+            margin: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            color: #fff;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-student {
+            background-color: #4CAF50;
+        }
+
+        .btn-employee {
+            background-color: rgb(219, 63, 79);
+        }
+
+        .btn-senior {
+            background-color: #2196F3;
+        }
+
+        .btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn:focus {
+            outline: none;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Add reset translation button -->
+    <button class="reset-translation" id="resetTranslation" title="Reset Translation">
+        <i class="fas fa-times"></i>
+    </button>
+
+    <div class="navbar">
+        <div class="nav-left">
+            <a href="Pass_details.html">Pass Details</a>
+            <a href="Passenger_details.html">Passenger Details</a>
+            <a href="feedback_details.html">Feedback Details</a>
+        </div>
+        <div class="nav-right">
+            <button class="logout-btn" id="logout-btn">Log Out</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <h1>Select pass type</h1>
+        <a href="StudentPass_info.html"><button class="btn btn-student">1. Student Pass</button></a>
+        <a href="EmployeePass_info.html"><button class="btn btn-employee">2. Employee Pass</button></a>
+        <a href="SeniorPass_info.html"><button class="btn btn-senior">3. Senior Pass</button></a>
+    </div>
+
+    <script>
+        // Check if the user is logged in
+        if (!sessionStorage.getItem('isLoggedIn')) {
+            window.location.href = "home.html"; // Redirect to home page if not logged in
+        }
+
+        // Logout functionality
+        const logoutBtn = document.getElementById('logout-btn');
+        logoutBtn.addEventListener('click', function () {
+            sessionStorage.clear(); // Clear session storage
+            window.location.replace("/home.html"); // Redirect to home page
+        });
+
+        // Prevent browser caching to ensure pages are not accessible after logout
+        window.onload = function () {
+            // Disable caching by setting headers
+            document.addEventListener("visibilitychange", function () {
+                if (document.visibilityState === "hidden" && !sessionStorage.getItem('isLoggedIn')) {
+                    window.location.href = "home.html";
+                }
+            });
+
+            // history.replaceState(null, null, location.href); // Clear history state
+            // window.onpopstate = function () {
+            //     if (!sessionStorage.getItem('isLoggedIn')) {
+            //         window.location.href = "home.html"; 
+            //     }
+            // };
+        };
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,432 @@
+<!-- new code after adding reject reason -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <title>Customer Details</title>
+    <meta http-equiv="refresh" content="25"> 
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Navbar styling */
+        .navbar {
+            background-color: #333;
+            overflow: hidden;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 20px;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            padding: 14px 20px;
+            font-size: 16px;
+            text-transform: uppercase;
+        }
+
+        .navbar a:hover {
+            background-color: #575757;
+            border-radius: 4px;
+        }
+
+        .navbar .nav-left {
+            display: flex;
+        }
+
+        .navbar .nav-right {
+            display: flex;
+            align-items: center;
+        }
+
+        .navbar .logout-btn {
+            background-color: #f44336;
+            border: none;
+            color: white;
+            padding: 10px 20px;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+
+        .navbar .logout-btn:hover {
+            background-color: #c0392b;
+        }
+
+        /* Main body styling */
+        .container {
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        .container h1 {
+            font-size: 28px;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 30px;
+            margin: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            color: #fff;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn:focus {
+            outline: none;
+        }
+
+        .container {
+            margin-top: 50px;
+        }
+
+        .card {
+            margin-bottom: 20px;
+        }
+
+        .form-control {
+            margin-bottom: 15px;
+        }
+
+        .btn-danger {
+            margin-top: 15px;
+        }
+
+        .photoPreview {
+            max-height: 150px;
+            width: 75%;
+            margin-top: 10px;
+            display: block;
+            border-radius: 10px;
+            border: 2px solid #ddd;
+        }
+        
+        /* Modal styling */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.4);
+        }
+        
+        .modal-content {
+            background-color: #fefefe;
+            margin: 15% auto;
+            padding: 20px;
+            border: 1px solid #888;
+            width: 50%;
+            border-radius: 8px;
+        }
+        
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+        }
+        
+        .close:hover,
+        .close:focus {
+            color: black;
+            text-decoration: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <div class="nav-left">
+            <a href="Pass_details.html">Pass Details</a>
+            <a href="Passenger_details.html">Passenger Details</a>
+            <a href="feedback_details.html">Feedback Details</a>
+        </div>
+        <div class="nav-right">
+            <button class="logout-btn" id="logout-btn" onclick="alert('Logged out!')">Log Out</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="row">
+            <div class="col-md-5 mx-auto">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col text-center">
+                                <img src="images/general_user.png" width="150" alt="User Image" id="user-img" />
+                                <h4>Student</h4>
+                            </div>
+                        </div>
+
+                        <hr />
+                        <form id="userPassDataForm">
+                            <div class="row">
+                                <div class="col">
+                                    <input type="hidden" id="selectedUserId" />
+                                    <div class="form-group">
+                                        <input type="text" id="name" class="form-control" readonly
+                                            placeholder="Full Name" />
+                                    </div>
+
+                                    <div class="form-group">
+                                        <input type="tel" id="phone" class="form-control" readonly
+                                            placeholder="Phone number" />
+                                    </div>
+
+                                    <div class="form-group">
+                                        <input type="text" id="address" class="form-control" readonly
+                                            placeholder="Address" />
+                                    </div>
+
+                                    <div class="form-group">
+                                        <input type="text" id="dob" class="form-control" readonly
+                                            placeholder="Date of Birth" />
+                                    </div>
+
+                                    <div class="form-group">
+                                        <input type="text" id="gender" class="form-control" readonly
+                                            placeholder="Gender" />
+                                    </div>
+
+                                    <div class="form-group">
+                                        <input type="text" id="cname" class="form-control" readonly
+                                            placeholder="College name" />
+                                    </div>
+
+                                    <div>
+                                        <img id="aadhar" class="photoPreview" alt="Aadhar Photo" />
+                                    </div>
+
+                                    <div>
+                                        <img id="bonafide" class="photoPreview" alt="Bonafide Photo" />
+                                    </div>
+
+                                    <!-- Realtime Photo Field -->
+                                    <div>
+                                        <img id="realtimePhoto" class="photoPreview" alt="Realtime Photo" />
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                        <div class="row my-3">
+                            <div class="col">
+                                <button id="btnApprove" class="btn btn-success btn-block">Approve</button>
+                            </div>
+                            <div class="col">
+                                <button id="btnReject" class="btn btn-danger btn-block">Reject</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-7">
+                <div class="row">
+                    <div class="col text-center">
+                        <h4>Customer Details</h4>
+                        <!-- Replace with your dynamic content -->
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Action</th>
+                                    <th>Application Date</th>
+                                    <th>Name</th>
+                                    <th>Phone</th>
+                                    <th>Pass Type</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="data-grid">
+                                <!-- Data will be populated here dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Rejection Reason Modal -->
+    <div id="rejectionModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h4>Provide Rejection Reason</h4>
+            <form id="rejectionForm">
+                <div class="form-group">
+                    <label for="rejectionReason">Reason for Rejection:</label>
+                    <textarea id="rejectionReason" class="form-control" rows="4" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-danger">Submit Rejection</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            fetchData();
+            
+            // Get the modal
+            const modal = document.getElementById("rejectionModal");
+            const closeBtn = document.querySelector(".close");
+            
+            // Close the modal when clicking the close button
+            closeBtn.onclick = function() {
+                modal.style.display = "none";
+            }
+            
+            // Close the modal when clicking outside of it
+            window.onclick = function(event) {
+                if (event.target == modal) {
+                    modal.style.display = "none";
+                }
+            }
+            
+            // Handle rejection form submission
+            document.getElementById('rejectionForm').addEventListener('submit', function(event) {
+                event.preventDefault();
+                const selectedUserId = document.getElementById("selectedUserId").value;
+                const rejectionReason = document.getElementById("rejectionReason").value;
+                
+                if (!rejectionReason.trim()) {
+                    alert("Please provide a reason for rejection.");
+                    return;
+                }
+                
+                updatePassStatus(2, rejectionReason);
+                modal.style.display = "none";
+            });
+        });
+
+        function populateUserInfo(id) {
+            console.log(id);
+            fetch(`http://localhost:4000/api/student-pass/${id}`)
+                .then(response => response.json())
+                .then(data => {
+                    console.log(data);
+                    const user = data[0];
+                    document.getElementById("selectedUserId").value = user.id;
+                    document.getElementById("name").value = user.name;
+                    document.getElementById("phone").value = user.phone;
+                    document.getElementById("address").value = user.homeAddress;
+                    document.getElementById("dob").value = new Date(user.dob).toLocaleDateString();
+                    document.getElementById("gender").value = user.gender;
+                    document.getElementById("cname").value = user.collegeName;
+                    document.getElementById("aadhar").src = user.aadhar || "images/default_aadhar.png";
+                    document.getElementById("bonafide").src = user.bonafide || "images/default_bonafide.png";
+                    document.getElementById("realtimePhoto").src = user.realtimePhoto || "images/default_realtime.png";
+                    document.getElementById("user-img").src = user.photo || "images/general_user.png";
+                })
+                .catch(err => console.error('Error fetching data:', err));
+        }
+
+        function fetchData() {
+            const dataGrid = document.getElementById('data-grid');
+            dataGrid.innerHTML = "";
+            fetch('http://localhost:4000/api/student-pass')
+                .then(response => response.json())
+                .then(data => {
+                    data.forEach(item => {
+                        const row = document.createElement('tr');
+                        row.innerHTML = `
+                            <td>
+                                <button onclick="populateUserInfo(${item.id})">Select</button>
+                            </td>
+                            <td>${new Date(item.submissionDate).toLocaleDateString()}</td>
+                            <td>${item.name}</td>
+                            <td>${item.phone}</td>
+                            <td>${item.passType}</td>
+                            <td>${item.status == 0 ? "Pending" : "Approved"}</td>
+                        `;
+                        dataGrid.appendChild(row);
+                    });
+                })
+                .catch(err => console.error('Error fetching data:', err));
+        }
+
+        function updatePassStatus(status, rejectionReason = "") {
+            const selectedUserId = document.getElementById("selectedUserId").value;
+            
+            const requestBody = {
+                status: status
+            };
+            
+            if (rejectionReason) {
+                requestBody.rejectionReason = rejectionReason;
+            }
+            
+            fetch(`http://localhost:4000/api/student-pass/change-status/${selectedUserId}`, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(requestBody),
+            }).then(response => response.json())
+                .then(data => {
+                    fetchData();
+                    document.getElementById('userPassDataForm').reset();
+                    status === 1 ? alert("Pass application approved successfully!") : alert("Pass application rejected successfully!");
+                })
+                .catch(err => console.error('Error updating status:', err));
+        }
+
+        document.getElementById('btnApprove').addEventListener('click', function (event) {
+            event.preventDefault();
+            updatePassStatus(1);
+        });
+
+        document.getElementById('btnReject').addEventListener('click', function (event) {
+            event.preventDefault();
+            // Show the rejection reason modal
+            document.getElementById('rejectionModal').style.display = "block";
+            document.getElementById('rejectionReason').value = ""; // Clear previous input
+        });
+
+        // Check if the user is logged in
+        if (!sessionStorage.getItem('isLoggedIn')) {
+            window.location.href = "home.html"; // Redirect to home page if not logged in
+        }
+
+        // Logout functionality
+        const logoutBtn = document.getElementById('logout-btn');
+        logoutBtn.addEventListener('click', function () {
+            sessionStorage.clear(); // Clear session storage
+            window.location.replace("/home.html"); // Redirect to home page
+        });
+
+        // Prevent browser caching
+        window.onload = function () {
+            history.replaceState(null, null, location.href);
+            window.onpopstate = function () {
+                if (!sessionStorage.getItem('isLoggedIn')) {
+                    window.location.href = "home.html"; // Redirect to home page
+                }
+            };
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Bus Pass System</title>
+    <meta http-equiv="refresh" content="25"> 
+    
+    <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate, max-age=0">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<meta http-equiv="refresh" content="35"> <!-- Refresh every 5 seconds -->
+
+    <link rel="stylesheet" href="footer.css">
+    <link rel="stylesheet" type="text/css"href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/css/all.min.css">
+    <link href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <script type="text/javascript">
+        // Function to initialize Google Translate
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement({
+                pageLanguage: 'en',
+                includedLanguages: 'en,hi,mr',
+                layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
+                autoDisplay: false
+            }, 'google_translate_element');
+            
+            // Hide Google Translate elements immediately
+            hideGoogleElements();
+        }
+        
+        // Function to hide Google Translate elements
+        function hideGoogleElements() {
+            // Hide the banner
+            const elements = document.getElementsByClassName('skiptranslate');
+            for (let i = 0; i < elements.length; i++) {
+                elements[i].style.display = 'none';
+            }
+            
+            // Reset body position
+            document.body.style.top = '0px';
+            document.body.style.position = 'static';
+            
+            // Hide any iframes
+            const iframes = document.getElementsByTagName('iframe');
+            for (let i = 0; i < iframes.length; i++) {
+                if (iframes[i].name === 'google_conversion_frame' || 
+                    iframes[i].className.indexOf('goog-te') !== -1) {
+                    iframes[i].style.display = 'none';
+                }
+            }
+        }
+
+        // Function to change language - direct implementation
+        function changeLanguage(lang) {
+            // Save to localStorage
+            localStorage.setItem('selectedLanguage', lang);
+            
+            // Update display
+            updateLanguageDisplay(lang);
+            
+            // Set the cookie for Google Translate
+            const now = new Date();
+            const time = now.getTime();
+            const expireTime = time + 999999999;
+            now.setTime(expireTime);
+            
+            // Set cookies with proper domain and path
+            document.cookie = `googtrans=/en/${lang};expires=${now.toUTCString()};path=/`;
+            document.cookie = `googtrans=/en/${lang};expires=${now.toUTCString()};path=/;domain=.${location.hostname}`;
+            
+            // Show reset button if not English
+            const resetBtn = document.getElementById('resetTranslation');
+            if (resetBtn) {
+                resetBtn.style.display = lang === 'en' ? 'none' : 'flex';
+            }
+            
+            // Reload the page to apply translation
+            location.reload();
+        }
+
+        // Function to update language display
+        function updateLanguageDisplay(langCode) {
+            const button = document.querySelector('.language-btn span');
+            if (button) {
+                const options = {
+                    'en': 'English',
+                    'hi': 'हिंदी',
+                    'mr': 'मराठी'
+                };
+                button.textContent = options[langCode] || 'Language';
+            }
+        }
+
+        // Function to reset translation
+        function resetTranslation() {
+            // Clear localStorage
+            localStorage.removeItem('selectedLanguage');
+            
+            // Clear cookies
+            document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;';
+            document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=' + location.hostname;
+            document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=.' + location.hostname;
+            
+            // Hide reset button
+            const resetBtn = document.getElementById('resetTranslation');
+            if (resetBtn) {
+                resetBtn.style.display = 'none';
+            }
+            
+            // Reload page
+            location.reload();
+        }
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            // Setup language button
+            const languageBtn = document.getElementById('languageBtn');
+            const languageOptions = document.getElementById('languageOptions');
+            
+            if (languageBtn && languageOptions) {
+                languageBtn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    languageOptions.style.display = languageOptions.style.display === 'block' ? 'none' : 'block';
+                });
+                
+                // Close when clicking outside
+                document.addEventListener('click', function(e) {
+                    if (!languageBtn.contains(e.target) && !languageOptions.contains(e.target)) {
+                        languageOptions.style.display = 'none';
+                    }
+                });
+            }
+            
+            // Setup reset button
+            const resetBtn = document.getElementById('resetTranslation');
+            if (resetBtn) {
+                resetBtn.addEventListener('click', resetTranslation);
+            }
+            
+            // Check for saved language
+            const savedLanguage = localStorage.getItem('selectedLanguage');
+            if (savedLanguage && savedLanguage !== 'en') {
+                // Update display only (translation already applied via cookie)
+                updateLanguageDisplay(savedLanguage);
+                
+                // Show reset button
+                if (resetBtn) {
+                    resetBtn.style.display = 'flex';
+                }
+            }
+            
+            // Hide Google Translate elements
+            hideGoogleElements();
+            
+            // Set up a periodic check to ensure elements stay hidden
+            setInterval(hideGoogleElements, 1000);
+        });
+        
+        // Additional event listener for when the page is fully loaded
+        window.addEventListener('load', function() {
+            hideGoogleElements();
+            
+            // Force hide after a delay to catch any late-appearing elements
+            setTimeout(hideGoogleElements, 1000);
+            setTimeout(hideGoogleElements, 2000);
+            setTimeout(hideGoogleElements, 3000);
+        });
+    </script>
+    <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+    <style>
+        /* Base Styles */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f0f2f5;
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        /* Top Navbar - Black with Gradient */
+        .navbar-top {
+            background: linear-gradient(90deg, #000000, #333333);
+            padding: 1rem 1.5rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .navbar-top .navbar-brand {
+            color: #fff;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .navbar-top .nav-link {
+            color: #fff;
+            margin-right: 20px;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .navbar-top .nav-link:hover {
+            color: #ff9800;
+        }
+
+        /* Second Navbar - White with Shadow */
+        .navbar-second {
+            background-color: #fff;
+            padding: 1rem 1.5rem;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            position: relative;
+            z-index: 2;
+        }
+
+        .navbar-second .navbar-brand {
+            color: #333;
+            font-weight: 600;
+        }
+
+        /* Links without Underline */
+        .navbar-second .nav-link {
+            color: #333;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            text-transform: uppercase;
+            transition: color 0.3s ease;
+        }
+
+        .navbar-second .nav-link:hover {
+            color: #007bff;
+        }
+
+        /* Dropdown Menu Styling */
+        .navbar-second .dropdown-menu {
+            background-color: #fff;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        .navbar-second .dropdown-item {
+            color: #333;
+        }
+
+        .navbar-second .dropdown-item:hover {
+            background-color: #007bff;
+            color: #fff;
+        }
+
+        /* Login and Sign-up Buttons */
+        .btn-login {
+            background-color: #007bff;
+            color: #fff;
+            border-radius: 30px;
+            padding: 8px 25px;
+            font-weight: bold;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+
+        .btn-login:hover {
+            background-color: #0056b3;
+            transform: scale(1.05);
+        }
+
+        .btn-signup {
+            background-color: #28a745;
+            color: #fff;
+            border-radius: 30px;
+            padding: 8px 20px;
+            font-weight: bold;
+            margin-left: 15px;
+            /* Added space between buttons */
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+
+        .btn-signup:hover {
+            background-color: #218838;
+            transform: scale(1.05);
+        }
+
+        /* Search Button */
+        .btn-search {
+            background-color: #28a745;
+            color: #fff;
+            border-radius: 30px;
+            padding: 8px 20px;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+
+        .btn-search:hover {
+            background-color: #218838;
+            transform: scale(1.05);
+        }
+
+        /* Search Bar */
+        .form-control {
+            border-radius: 30px;
+            padding: 10px 20px;
+        }
+
+        /* Navbar Toggler Icon Color */
+        .navbar-toggler {
+            border: none;
+        }
+
+        .navbar-toggler .fas {
+            color: #333;
+        }
+
+        /* Custom modal styles */
+        .modal-content {
+            border-radius: 15px;
+            z-index: 1050 !important;
+        }
+
+        .btn-primary {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 10px;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+
+        .btn-primary:hover {
+            background-color: #0056b3;
+        }
+
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .close:hover,
+        .close:focus {
+            color: black;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        /* Profile dropdown styles */
+        .profile-dropdown {
+            display: none;
+            /* Hidden by default */
+            position: absolute;
+            right: 20px;
+            top: 60px;
+            background-color: #1e1e1e;
+            /* Dark background */
+            width: 250px;
+            border-radius: 8px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+        }
+
+        .profile-dropdown .dropdown-header {
+            text-align: center;
+            /* Center text */
+            padding: 15px;
+            color: white;
+        }
+
+        .profile-icon {
+            width: 60px;
+            height: 60px;
+            background-color: #6f42c1;
+            /* Icon background color */
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 10px;
+            /* Center the icon */
+            color: white;
+            font-size: 26px;
+        }
+
+        .profile-dropdown .profile-list,
+        .profile-dropdown .dropdown-options {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .profile-dropdown .profile-list li,
+        .profile-dropdown .dropdown-options li {
+            padding: 10px 15px;
+            color: white;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .profile-dropdown .profile-list li:hover,
+        .profile-dropdown .dropdown-options li:hover {
+            background-color: #333;
+        }
+
+        .profile-dropdown .profile-list a,
+        .profile-dropdown .dropdown-options a {
+            text-decoration: none;
+            color: white;
+            display: block;
+        }
+
+        .separator {
+            height: 1px;
+            background-color: #444;
+            margin: 10px 0;
+            /* Margin for spacing */
+        }
+
+        /* About Section Container */
+        .about-section {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 2.5rem;
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            opacity: 0;
+            animation: fadeIn 1s ease forwards;
+        }
+
+        /* Main Title Styling */
+        .about-section h1 {
+            font-size: 2.5rem;
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .about-section h1::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, #007bff, #00d2ff);
+            border-radius: 2px;
+        }
+
+        /* Carousel Enhancement */
+        .carousel {
+            margin: 2rem 0;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.12);
+        }
+
+        .carousel-item img {
+            height: 500px;
+            object-fit: cover;
+            transition: transform 1.2s ease;
+        }
+
+        .carousel:hover .carousel-item img {
+            transform: scale(1.05);
+        }
+
+        .carousel-indicators li {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            margin: 0 5px;
+            background-color: rgba(255, 255, 255, 0.5);
+        }
+
+        .carousel-indicators .active {
+            background-color: #fff;
+        }
+
+        /* Section Headers */
+        .about-section h2 {
+            font-size: 1.8rem;
+            color: #2c3e50;
+            margin: 2rem 0 1rem;
+            padding-bottom: 0.5rem;
+            position: relative;
+            opacity: 0;
+            animation: slideIn 0.8s ease forwards;
+        }
+
+        .about-section h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, #007bff, #00d2ff);
+            border-radius: 2px;
+        }
+
+        /* Content Paragraphs */
+        .about-section p {
+            font-size: 1.1rem;
+            color: #505962;
+            margin-bottom: 1.5rem;
+            padding: 0.5rem 0;
+            opacity: 0;
+            animation: fadeIn 0.8s ease forwards;
+            animation-delay: 0.2s;
+        }
+
+        /* Strong Text Highlights */
+        .about-section p strong {
+            color: #007bff;
+            font-weight: 600;
+            position: relative;
+            padding-bottom: 2px;
+            transition: color 0.3s ease;
+        }
+
+        .about-section p strong::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, #007bff, #00d2ff);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .about-section p strong:hover {
+            color: #0056b3;
+        }
+
+        .about-section p strong:hover::after {
+            transform: scaleX(1);
+        }
+
+        /* What We Offer Section */
+        .what-we-offer p {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 1rem 1.5rem;
+            border-radius: 10px;
+            margin: 1rem 0;
+            transition: all 0.3s ease;
+            border-left: 4px solid transparent;
+        }
+
+        .what-we-offer p:hover {
+            background: #fff;
+            border-left-color: #007bff;
+            transform: translateX(10px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .about-section {
+                padding: 1.5rem;
+                margin: 1rem;
+            }
+
+            .about-section h1 {
+                font-size: 2rem;
+            }
+
+            .about-section h2 {
+                font-size: 1.5rem;
+            }
+
+            .about-section p {
+                font-size: 1rem;
+            }
+
+            .carousel-item img {
+                height: 300px;
+            }
+        }
+
+        /* Scroll Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Modern Language Selector */
+        .language-selector {
+            position: relative;
+            display: inline-block;
+        }
+
+        .language-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: transparent;
+            border: 2px solid #fff;
+            border-radius: 20px;
+            color: #fff;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .language-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .language-options {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            margin-top: 8px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            overflow: hidden;
+            display: none;
+            z-index: 1000;
+            min-width: 150px;
+        }
+
+        .language-option {
+            padding: 12px 16px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #333;
+            transition: background 0.3s;
+        }
+
+        .language-option:hover {
+            background: #f5f5f5;
+        }
+
+        /* Reset translation button */
+        .reset-translation {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: white;
+            border: none;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .reset-translation:hover {
+            transform: scale(1.1);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .reset-translation i {
+            color: #ff4444;
+            font-size: 20px;
+        }
+
+        /* Additional CSS to completely hide Google Translate bar */
+        .goog-te-banner-frame.skiptranslate {
+            display: none !important;
+        }
+        
+        .goog-te-gadget-simple {
+            display: none !important;
+        }
+        
+        /* Force body to stay at top */
+        body {
+            top: 0 !important;
+            position: static !important;
+        }
+        
+        /* Hide all Google Translate elements */
+        iframe[name="google_conversion_frame"],
+        iframe.goog-te-banner-frame,
+        .goog-te-balloon-frame,
+        div#goog-gt-tt,
+        div.goog-te-balloon-frame,
+        div.skiptranslate,
+        .goog-tooltip,
+        .goog-tooltip:hover {
+            display: none !important;
+        }
+        
+        /* Additional fix for any shifting */
+        .goog-text-highlight {
+            background-color: transparent !important;
+            box-shadow: none !important;
+        }
+        
+        /* Ensure no page jumping */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+    <!-- Reset Translation Button -->
+    <button id="resetTranslation" class="reset-translation" style="display: none;">
+        <i class="fas fa-times"></i>
+    </button>
+    
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-top">
+        <a class="navbar-brand" href="#">
+            <img src="images/newlogo2-removebg-preview.png" width="50" height="50" alt="Logo">
+            State Road Transport Corporation
+        </a>
+        <div class="collapse navbar-collapse">
+            <ul class="navbar-nav ml-auto">
+                <li class="nav-item dropdown language-selector">
+                    <button id="languageBtn" class="language-btn">
+                        <span>Language</span>
+                        <i class="fas fa-globe"></i>
+                    </button>
+                    <div id="languageOptions" class="language-options">
+                        <div class="language-option" onclick="changeLanguage('en')">English</div>
+                        <div class="language-option" onclick="changeLanguage('hi')">हिंदी</div>
+                        <div class="language-option" onclick="changeLanguage('mr')">मराठी</div>
+                    </div>
+                    <div id="google_translate_element" style="display:none;"></div>
+                </li>
+            </ul>
+        </div>
+       
+        <span>
+            <div class="collapse navbar-collapse">
+                <ul class="navbar-nav ml-auto">
+                    <li class="nav-item dropdown">              
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" id="profile-icon" onclick="toggleProfileDropdown()">
+                            <i class="fas fa-user-circle"></i> Profile
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+        </span>        
+      
+    </nav>
+    
+    <!-- Add reset translation button -->
+    <button class="reset-translation" id="resetTranslation" title="Reset Translation">
+        <i class="fas fa-times"></i>
+    </button>
+
+    <!-- Include jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <!-- Include Bootstrap JS -->
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Profile Dropdown -->
+    <div id="profile-dropdown" class="profile-dropdown">
+        <div class="dropdown-header">
+            <div class="profile-icon"></div>
+            <strong id="login-name"></strong>
+            <br>
+            <small id="login-email"></small>
+        </div>
+        <ul class="profile-list">
+            <li><a href="pass-status.html">Pass Status & Download</a></li>
+            <li><a href="user_active_pass_list.html">Download Bus Pass</a></li>
+            <li><a href="user_expired_pass_list.html">Renew Bus Pass</a></li>
+            <!-- <li><a href="#">Notification</a></li> -->
+            <li><a href="profile.html">Profile Settings</li>
+        </ul>
+        <div class="separator"></div> <!-- Separator line -->
+        <ul class="dropdown-options">
+            <li><a href="contactus.html">Help & Support</a></li>
+            <li><a id="sign-out">Sign Out</a></li>
+        </ul>
+    </div>
+
+    <!-- Second Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-second sticky-top">
+        <a class="navbar-brand" href="#">Digital Bus Pass System</a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav">
+            <span class="navbar-toggler-icon"><i class="fas fa-bars"></i></span>
+        </button>
+        
+        <form class="form-inline d-flex ml-auto" id="searchForm">
+            <input class="form-control mr-sm-2" type="search" id="searchInput" placeholder="Search">
+            <button class="btn btn-search" type="submit">Search</button>          
+        </form>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav mx-auto"> <!-- Centered Links -->
+                <li class="nav-item">
+                    <a class="nav-link" href="redirect.html">Home</a>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="passDropdown" role="button" data-toggle="dropdown"
+                        onclick="checkLoginStatus(event)">Pass Type</a>
+                    <div class="dropdown-menu" id="passDropdownMenu">
+                        <a class="dropdown-item" href="pass.html" id="studentPass">Student Pass</a>
+                        <a class="dropdown-item" href="workerpass.html" id="workerPass">Employee Pass</a>
+                        <a class="dropdown-item" href="seniorpass.html" id="seniorPass">Senior Pass</a>
+                    </div>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="About copy.html">About Us</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="contactus.html">Contact Us</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container about-section">
+        <h1>
+            <Center>About Us</Center>
+        </h1><br>
+
+        <div id="carouselExampleCaptions" class="carousel slide carousel-fade" data-ride="carousel">
+            <ol class="carousel-indicators">
+                <li data-target="#carouselExampleCaptions" data-slide-to="0" class="active"></li>
+                <li data-target="#carouselExampleCaptions" data-slide-to="1"></li>
+                <li data-target="#carouselExampleCaptions" data-slide-to="2"></li>
+            </ol>
+            <div class="carousel-inner">
+                <div class="carousel-item active ">
+                    <img src="images/img4.jpg" class="d-block" style="width:100%; height:500px;" alt="">
+                </div>
+                <div class="carousel-item">
+                    <img src="images/img2.jpg" class="d-block w-100" style="width:100%; height:500px;" alt="">
+
+                </div>
+                <div class="carousel-item">
+                    <img src="images/img3.jpg" class="d-block w-100" style="width:100%; height:500px;" alt="">
+                </div>
+            </div>
+            <a class="carousel-control-prev" href="#carouselExampleCaptions" role="button" data-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="sr-only">Previous</span>
+            </a>
+            <a class="carousel-control-next" href="#carouselExampleCaptions" role="button" data-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="sr-only">Next</span>
+            </a>
+        </div><br>
+        <h2>Welcome to Our Bus Pass System</h2>
+        <p>At <strong>MSRTC</strong>, we believe in making public transportation more accessible and convenient for
+            everyone. Our Bus Pass System is designed to provide a seamless travel experience for commuters, ensuring
+            that getting around the city is hassle-free and cost-effective.</p>
+
+        <h2>Our Vision</h2>
+        <p>We envision a future where public transportation is the preferred mode of travel. By continuously improving
+            our services and expanding our network, we aim to foster a connected and sustainable community.</p>
+
+        <h2>Our Mission</h2>
+        <p>Our mission is to promote sustainable public transportation by offering affordable and user-friendly bus
+            passes. We aim to encourage more people to utilize public transport, thereby reducing traffic congestion and
+            contributing to a cleaner environment.</p>
+
+        <h2>What We Offer</h2>
+        <p><strong>Affordable Pass Options</strong>: A range of bus pass options tailored to different needs, including
+            daily, weekly, and monthly passes.</p>
+        <p><strong>Easy Online Access</strong>: Our user-friendly online portal allows you to purchase and manage your
+            bus pass from the comfort of your home.</p>
+        <p><strong>Flexible Usage</strong>: Our passes are valid on all major bus routes, making it easy for you to
+            travel anywhere within the city.</p>
+        <p><strong>Customer Support</strong>: Our dedicated support team is available to assist you with any queries or
+            concerns related to your bus pass.</p>
+
+        <h2>Why Choose Us?</h2>
+        <p><strong>Convenience</strong>: Buy and renew your bus pass anytime, anywhere.</p>
+        <p><strong>Time saving</strong>: It saves time for applying or renewing bus pass rather than applying physically
+        </p>
+
+        <h2>Join Us</h2>
+        <p>Start your journey with us today! Visit our website to explore bus pass options and become a part of a
+            movement towards smarter, more sustainable travel.</p>
+    </div>
+
+    <!-- Login Modal -->
+    <div class="modal fade" id="userLoginModal" tabindex="-1" aria-labelledby="userLoginModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">User Login</h5>
+                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <form id="userLoginForm">
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" class="form-control" id="userEmail" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Password</label>
+                            <input type="password" class="form-control" id="userPassword" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Login</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Login Modal -->
+    <div class="modal fade" id="adminLoginModal" tabindex="-1" aria-labelledby="adminLoginModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Admin Login</h5>
+                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <form id="adminLoginForm">
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" class="form-control" id="adminEmail" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Password</label>
+                            <input type="password" class="form-control" id="adminPassword" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Login</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div class="modal fade" id="signupModal" tabindex="-1" aria-labelledby="signupModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Sign Up</h5>
+                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <form id="signupForm">
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" class="form-control" id="signupEmail" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Password</label>
+                            <input type="password" class="form-control" id="signupPassword" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Confirm Password</label>
+                            <input type="password" class="form-control" id="signupConfirmPassword" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Sign Up</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="About copy.html">about us</a></li>
+                        <li><a href="https://msrtc.maharashtra.gov.in/GeneralPages/HomeE.aspx">Bus TimeTable</a></li>
+                        <li><a href="pass.html">Purchase pass</a></li>
+                        <li><a href="contactus.html">Help Centre</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>get help</h4>
+                    <ul>
+                        <li><a href="https://msrtc.maharashtra.gov.in/GeneralPages/Faq.aspx">FAQ</a></li>
+                        <li><a href="feed.html">Feedback</a></li>
+                        <li><a href="contactus.html">Contact us</a></li>
+                        <li><a href="Gallery.html">Gallery</a></li>
+
+                        <li><a href="pass.html">payment options</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col-1">
+                    <h4>Contact</h4>
+                    <ul>
+                        <a href="https://www.google.com/maps/place/Kolhapur+Bus+Stand+(CBS)/@16.7034517,74.2406583,17z/data=!3m1!4b1!4m6!3m5!1s0x3bc100404d639073:0xc0e2f0fe65fa2b25!8m2!3d16.7034517!4d74.2432332!16s%2Fg%2F1tdq4g61?entry=ttu&g_ep=EgoyMDI1MDMxOS4yIKXMDSoASAFQAw%3D%3D"><p><i class="fas fa-home me-3"></i>Main Station, City Center</p></a>
+                        <a href="mailto:buspass855@gmail.com"><p><i class="fas fa-envelope me-3"></i>buspass855@gmail.com</p></a>
+                        <p><i class="fas fa-phone me-3"></i> +91 9156034155</p>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>follow us</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Include Bootstrap and jQuery -->
+    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <!-- Include Bootstrap and jQuery -->
+    <!-- Include Bootstrap and jQuery -->
+    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.3/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <script>
+        function toggleProfileDropdown() {
+            const dropdown = document.getElementById('profile-dropdown');
+            const icon = document.getElementsByClassName('profile-icon');
+            const name = document.getElementById('login-name');
+            const email = document.getElementById('login-email');
+
+            let nameUser = localStorage.getItem("name");
+            const emailadd = localStorage.getItem("email");
+            nameUser = nameUser ? nameUser : emailadd;
+
+            icon.innerHTML = nameUser.charAt(0).toUpperCase();
+            name.innerHTML = nameUser;
+            email.innerHTML = emailadd;
+            dropdown.style.display = (dropdown.style.display === 'block') ? 'none' : 'block';
+        }
+
+        // Close the dropdown if clicking outside
+        window.onclick = function (event) {
+            if (!event.target.matches('#profile-icon') && !event.target.matches('#profile-dropdown') && !event.target.matches('.profile-dropdown *')) {
+                const dropdown = document.getElementById('profile-dropdown');
+                if (dropdown.style.display === 'block') {
+                    dropdown.style.display = 'none';
+                }
+            }
+        }
+
+    // Check if the user is logged in
+     if (!localStorage.getItem('email')) {
+            window.location.replace("/home.html"); // Redirect to home page if not logged in
+        }
+
+        document.getElementById('sign-out').addEventListener('click', function (event) {
+            localStorage.clear();
+            window.location.replace("/home.html");
+        });
+
+    </script>
+
+<script>
+    const searchMap = {
+        "student pass": "pass.html",
+        "student": "pass.html",
+        "employee pass": "workerpass.html",
+        "employee": "workerpass.html",
+        "senior pass": "seniorpass.html",
+        "senior": "seniorpass.html",
+        "help": "contactus.html",
+        "about": "About copy.html",
+        "aboutus": "About copy.html",
+        "feedback": "feed.html",
+        "home": "redirect.html"
+    };
+    
+    // Handle search form submission
+    document.getElementById('searchForm').addEventListener('submit', function (event) {
+        event.preventDefault(); // Prevent default form submission
+        const searchTerm = document.getElementById('searchInput').value.trim().toLowerCase();
+    
+        // Check if the search term exists in the map
+        if (searchMap[searchTerm]) {
+            window.location.href = searchMap[searchTerm]; // Redirect to the mapped URL
+        } else {
+            alert("No matching page found for your search term. Please try again.");
+        }
+    });
+</script>
+</body>
+</html>
